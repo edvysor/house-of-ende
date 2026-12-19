@@ -432,8 +432,8 @@ html.ende-dawn #ende-wordmark{
 .cb-door-copy strong{font:400 clamp(44px,6vw,83px)/.94 Georgia,serif;letter-spacing:-.055em}
 .cb-door-cta{border-bottom:1px solid currentColor;padding-bottom:6px;font-size:13px}.cb-door-cta span{margin-left:9px}
 .cb-room{display:none;background:var(--cb-paper);color:var(--cb-ink);min-height:100vh}
-html.cb-active .cb-room,html:not(.cb-initialized):has(#chris-bell:target, [id^="chris-work-"]:target) .cb-room{display:block}
-html.cb-active body>:is(#main,.mast,.skip,.overlay,.progress),html:not(.cb-initialized):has(#chris-bell:target, [id^="chris-work-"]:target) body>:is(#main,.mast,.skip,.overlay,.progress){display:none!important}
+html.cb-active .cb-room.cb-current,html:not(.cb-initialized) .cb-room:is(:target,:has(:target)){display:block}
+html.cb-active body>:is(#main,.mast,.skip,.overlay,.progress),html:not(.cb-initialized):has(.cb-room:target,.cb-room :target) body>:is(#main,.mast,.skip,.overlay,.progress){display:none!important}
 .cb-mast{min-height:61px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:0 clamp(18px,5vw,72px);border-bottom:1px solid var(--cb-line)}
 .cb-mast a,.cb-mast button,.cb-entry,.cb-end a{font:inherit;font-size:12px;color:inherit;text-decoration:none}
 .cb-exit,.cb-motion{min-height:44px;display:inline-flex;align-items:center;gap:7px;justify-self:start}
@@ -569,7 +569,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 .cb-door .cb-entry-crop{position:relative;display:block;overflow:hidden;aspect-ratio:9/10;background:#211720;align-self:start;width:100%}
 .cb-door .cb-entry-crop img{position:absolute;display:block;min-height:0;width:250%;max-width:none;height:auto;aspect-ratio:1080/650;object-fit:fill;left:-144.4444%;top:-9.5833%}
 @media(max-width:680px){.cb-door .cb-door-link{grid-template-columns:minmax(0,1fr)}.cb-door .cb-entry-crop{width:min(84%,320px);justify-self:center;margin-top:18px}}
-#chris-bell.cb-portal-stage{
+.cb-room.cb-portal-stage{
  display:block!important;position:fixed!important;top:0;left:var(--cb-stage-left,0px);
  width:var(--cb-stage-width);height:100%;overflow:hidden;
  z-index:2147482999;pointer-events:none;
@@ -578,9 +578,9 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 /* The full card is the main, explicitly animated entrance. */
 .cb-door .cb-door-cta{min-height:44px;display:inline-flex;align-items:center;gap:9px;padding:0 13px;border:1px solid #8e7587;text-decoration:none;text-underline-offset:4px}
 .cb-door-link:is(:hover,:focus-visible) .cb-door-cta{text-decoration:underline}
-#cb-enter-still[hidden]{display:none!important}
-#cb-enter-still{display:block;min-height:44px;margin:4px 0 0 auto;padding:0 2px;background:none;border:0;color:#45392e;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-#cb-enter-still:focus-visible{outline:2px solid #624f61;outline-offset:3px}
+[data-room-still][hidden]{display:none!important}
+[data-room-still]{display:block;min-height:44px;margin:4px 0 0 auto;padding:0 2px;background:none;border:0;color:#45392e;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+[data-room-still]:focus-visible{outline:2px solid #624f61;outline-offset:3px}
 .cb-portal-layer{position:fixed;inset:0;overflow:hidden;z-index:2147483000;touch-action:none;overscroll-behavior:contain}
 .cb-portal-orchid{
  position:absolute;left:0;top:0;overflow:hidden;
@@ -591,14 +591,14 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
  aspect-ratio:1080/650;left:-144.4444%;top:-9.5833%;
 }
 
-</style><style id="cb-orchid-direct">#chris-bell.cb-portal-stage.cb-orchid-arrival{background:none;isolation:isolate}
-#chris-bell.cb-orchid-arrival::before{
+</style><style id="cb-orchid-direct">.cb-room.cb-portal-stage.cb-orchid-arrival{background:none;isolation:isolate}
+.cb-room.cb-orchid-arrival::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--cb-scene-alpha,0);
- background:#211720 radial-gradient(ellipse 74% 660px at 73% 92px,#352631 0%,#211720 92%) no-repeat;
+ background:var(--room-glide-wall,#211720) radial-gradient(ellipse 74% 660px at 73% 92px,var(--room-glide-glow,#352631) 0%,var(--room-glide-wall,#211720) 92%) no-repeat;
 }
-#chris-bell.cb-orchid-arrival :is(.cb-mast,.cb-intro-text,.cb-lead figcaption,.cb-works,.cb-end){opacity:var(--cb-scene-alpha,0)}
+.cb-room.cb-orchid-arrival :is(.cb-mast,.cb-intro-text,.cb-lead figcaption,.cb-works,.cb-end){opacity:var(--cb-scene-alpha,0)}
 @media(max-width:680px){
- #chris-bell.cb-orchid-arrival::before{background-image:radial-gradient(ellipse 112% 478px at 57% 160px,#352631 0%,#211720 94%)}
+ .cb-room.cb-orchid-arrival::before{background-image:radial-gradient(ellipse 112% 478px at 57% 160px,var(--room-glide-glow,#352631) 0%,var(--room-glide-wall,#211720) 94%)}
 }
 </style><style id="cb-recessed-gallery-light">/* All-side wall bounce. Centered, blurred shadows of the actual mount
    follow its silhouette during the reveal; there is no light-panel boundary. */
@@ -620,6 +620,37 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
   0 8px 20px -8px rgb(7 3 8 / .77),
   3px 15px clamp(22px,4vw,42px) -15px rgb(7 3 8 / .65);
 }
+</style><style id="ende-room-rail-css">/* Room thresholds are tactile; the House artwork frames remain square. */
+.ende-room-tile{min-width:0}
+.ende-room-nav[hidden]{display:none}
+.ende-room-nav{display:flex;justify-content:flex-end;gap:9px}
+.ende-room-nav button{border:1px solid #9c8997;background:transparent;color:#44323f;border-radius:50%;width:44px;height:44px;cursor:pointer;font:18px/1 Georgia,serif}
+.ende-room-nav button:disabled{opacity:.4;cursor:default}
+.ende-room-nav button:focus-visible,.ende-room-rail:focus-visible{outline:2px solid #624f61;outline-offset:3px}
+.ende-room-rail-many{
+ display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,620px);gap:clamp(10px,3vw,30px);
+ overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;
+ padding:12px clamp(12px,3vw,24px) 18px;scroll-padding-left:clamp(12px,3vw,24px);
+ scrollbar-width:thin;scrollbar-color:#a48aa1 transparent;
+}
+.ende-room-rail-many .ende-room-tile{scroll-snap-align:start;display:grid;grid-template-rows:1fr auto}
+.ende-room-rail-many .cb-door-link{grid-template-columns:minmax(0,1fr);align-content:start}
+.ende-room-rail-many .cb-entry-crop{width:min(84%,320px);justify-self:center;margin-top:18px}
+@media(max-width:680px){
+ .cb-door .cb-door-link{grid-template-columns:minmax(0,1fr)}
+ .cb-door .cb-door-link{
+  border-radius:24px;overflow:hidden;
+  background:linear-gradient(145deg,var(--room-card-light,#f2e9ef),var(--room-card-base,#e6d8e4));
+  box-shadow:8px 13px 24px -13px #6650627a,-5px -5px 12px #fff9,
+    inset 0 1px 1px #fff9,inset 0 -1px 1px #9a829226;
+ }
+ .cb-door .cb-door-copy{padding-inline:clamp(17px,8%,32px)}
+ .cb-door .cb-door-cta{gap:5px;padding-inline:10px}
+}
+@media(min-width:681px){
+ .ende-room-rail-many .cb-door-link{border-radius:22px;overflow:hidden;background:linear-gradient(145deg,var(--room-card-light,#f2e9ef),var(--room-card-base,#e6d8e4));box-shadow:8px 13px 24px -13px #6650627a,-5px -5px 12px #fff9,inset 0 1px 1px #fff9}
+}
+@property --room-card-base {syntax:"<color>"; inherits:true; initial-value:#e6d8e4}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><a class="mark" href="#main" aria-label="House of ENDE home">HOUSE OF ENDE</a><button class="menu" aria-expanded="false" aria-controls="menu-panel">Menu <i aria-hidden="true"></i></button></header><div class="overlay" id="menu-panel" hidden><span class="micro">Explore the House</span><nav aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a></nav><button type="button" id="ende-install">Add to your device</button></div><main id="main"><noscript><style>.menu{display:none}.progress{display:none}</style><nav class="noscript-nav" aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a></nav></noscript><div class="ende-sunrise-scene"><div class="ende-sunrise-veil" aria-hidden="true"></div><section class="ende-splash" id="entrance" aria-labelledby="ende-wordmark">
  <h1 id="ende-wordmark" aria-label="HOUSE OF ENDE"><span class="ende-house-of" aria-hidden="true"><span><span class="ende-glyph">H</span><span class="ende-glyph">O</span><span class="ende-glyph">U</span><span class="ende-glyph">S</span><span class="ende-glyph">E</span></span> <span><span class="ende-glyph">O</span><span class="ende-glyph">F</span></span></span> <span class="ende-last" aria-hidden="true"><span class="ende-glyph">E</span><span class="ende-glyph">N</span><span class="ende-glyph">D</span><span class="ende-glyph">E</span></span></h1>
  <a class="ende-enter" href="#square-tree">Scroll to enter <span aria-hidden="true">↓</span></a>
@@ -751,10 +782,17 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <label for="camera-003" class="story-back" aria-hidden="true">Back to detail</label>
 </div></div>
 </section>
-<section class="cb-door" id="artist-rooms" aria-labelledby="cb-door-title">
-<a class="cb-door-link" href="#chris-bell" data-cb-enter><span class="cb-entry-crop" aria-hidden="true"><img src="./art/orchid.webp" alt="" width="1080" height="650" loading="lazy"></span><span class="cb-door-copy"><span class="cb-kicker">Artist Rooms / 01</span><strong id="cb-door-title">C. Me</strong><span class="cb-door-cta">Enter with orchid motion <span aria-hidden="true">↗</span></span></span></a>
-<button type="button" id="cb-enter-still" hidden>Enter without the glide</button>
-</section><footer class="gallery-end micro">House of ENDE · Indianapolis, Indiana</footer></main><main id="chris-bell" class="cb-room" aria-labelledby="cb-title">
+<section class="cb-door" id="artist-rooms" aria-label="Artist Rooms">
+
+<div class="ende-room-rail" id="ende-room-rail">
+ <div class="ende-room-tile"><a class="cb-door-link" href="#chris-bell" data-cb-enter data-room-glide><span class="cb-entry-crop" aria-hidden="true"><img src="./art/orchid.webp" alt="" width="1080" height="650" loading="lazy"></span><span class="cb-door-copy"><span class="cb-kicker">Artist Rooms / 01</span><strong id="cb-door-title">C. Me</strong><span class="cb-door-cta">Enter with orchid motion <span aria-hidden="true">↗</span></span></span></a>
+<button type="button" id="cb-enter-still" data-room-still hidden>Enter without the glide</button></div>
+</div>
+<div class="ende-room-nav" hidden aria-label="Browse artist rooms">
+ <button type="button" data-room-step="-1" aria-controls="ende-room-rail" aria-label="Previous room">←</button>
+ <button type="button" data-room-step="1" aria-controls="ende-room-rail" aria-label="Next room">→</button>
+</div>
+</section><footer class="gallery-end micro">House of ENDE · Indianapolis, Indiana</footer></main><main id="chris-bell" class="cb-room" data-artist-room data-work-prefix="chris-work-" aria-labelledby="cb-title">
 <header class="cb-mast"><a class="cb-exit" href="#artist-rooms" data-cb-exit><span aria-hidden="true">←</span> Back to gallery</a><span class="cb-house-mark">HOUSE OF ENDE</span><button type="button" class="cb-motion" id="cb-motion" aria-pressed="false">Less motion</button></header>
 <section class="cb-intro"><div class="cb-intro-text"><span class="cb-kicker">Artist Rooms / 01</span><h1 id="cb-title" tabindex="-1">C. Me</h1><p class="cb-presented">Chris Bell × House of ENDE</p><a href="#chris-work-1" class="cb-entry">Explore the works <span aria-hidden="true">↓</span></a></div><figure class="cb-lead"><div class="cb-entry-crop"><img src="./art/orchid.webp" width="1080" height="650" alt="Close-up of a violet orchid in Flower Girl"></div><figcaption>Orchid close-up / Flower Girl</figcaption></figure></section>
 <section class="cb-works" aria-label="Three works by Chris Bell"><p class="cb-kicker cb-section-label">Selected works <span>01–03</span></p><article class="gallery-room cb-work" id="chris-work-1">
@@ -961,34 +999,70 @@ for(const room of document.querySelectorAll('.gallery-room')){
  render();
 })();
 </script><script id="ende-artist-room-js">(() => {
- const root=document.documentElement, title=document.getElementById('cb-title');
- const control=document.getElementById('gallery-motion-switch'), roomButton=document.getElementById('cb-motion');
- const inRoom=()=> location.hash==='#chris-bell'||location.hash.startsWith('#chris-work-');
- const updateMotion=()=>{const off=!control.checked;root.classList.toggle('cb-less',off);roomButton.setAttribute('aria-pressed',String(off));roomButton.textContent=off?'Less motion: On':'Less motion';};
- const sync=()=>{root.classList.add('cb-initialized');root.classList.toggle('cb-active',inRoom());updateMotion();};
- let returnPosition=null;
- const move=(top)=>window.scrollTo({top,behavior:'instant'});
- const goToDoor=()=>document.getElementById('artist-rooms').scrollIntoView({behavior:'instant',block:'start'});
- const door=document.querySelector('.cb-door-link');
- const doorCrop=door.querySelector('.cb-entry-crop');
- const roomCrop=document.querySelector('#chris-bell .cb-entry-crop');
+ const root=document.documentElement;
+ const control=document.getElementById('gallery-motion-switch');
+ const rail=document.getElementById('ende-room-rail');
+ const cards=[...rail.querySelectorAll('[data-room-glide]')];
+ const rooms=[...document.querySelectorAll('[data-artist-room]')];
+ const routeFor=hash=>rooms.find(r=>hash==='#'+r.id||(r.dataset.workPrefix&&hash.startsWith('#'+r.dataset.workPrefix)));
+ let room,door,doorCrop,roomCrop,title,returnPosition=null,portal=null;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const phone=matchMedia('(max-width: 680px)');
- let portal=null;
- const room=document.getElementById('chris-bell');
- const stillEntry=document.getElementById('cb-enter-still');
- stillEntry.hidden=false;
+ const move=(top)=>window.scrollTo({top,behavior:'instant'});
+ const goToDoor=()=>document.getElementById('artist-rooms').scrollIntoView({behavior:'instant',block:'start'});
+ const bind=r=>{
+  room=r;title=r.querySelector('.cb-intro h1');roomCrop=r.querySelector('.cb-entry-crop');
+  door=cards.find(a=>a.hash==='#'+r.id);doorCrop=door?.querySelector('.cb-entry-crop');
+ };
+ const updateMotion=()=>{
+  const off=!control.checked;
+  root.classList.toggle('cb-less',off);
+  for(const b of document.querySelectorAll('.cb-motion')){
+   b.setAttribute('aria-pressed',String(off));b.textContent=off?'Less motion: On':'Less motion';
+  }
+ };
+ const sync=()=>{
+  const current=routeFor(location.hash);
+  if(current)bind(current);
+  rooms.forEach(r=>r.classList.toggle('cb-current',r===current));
+  root.classList.add('cb-initialized');root.classList.toggle('cb-active',Boolean(current));updateMotion();
+ };
+ bind(routeFor(location.hash)||rooms[0]);
+ const tiles=[...rail.querySelectorAll('.ende-room-tile')];
+ if(tiles.length>1){
+  rail.classList.add('ende-room-rail-many');
+  rail.tabIndex=0;rail.setAttribute('aria-label','Scroll through artist rooms');
+  const nav=rail.nextElementSibling;nav.hidden=false;
+  const steps=[...nav.querySelectorAll('button')];
+  const update=()=>{
+   steps[0].disabled=rail.scrollLeft<=2;
+   steps[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+  };
+  const go=direction=>{
+   const edge=rail.getBoundingClientRect().left+parseFloat(getComputedStyle(rail).scrollPaddingLeft);
+   const nearest=tiles.reduce((best,t,i)=>Math.abs(t.getBoundingClientRect().left-edge)<Math.abs(tiles[best].getBoundingClientRect().left-edge)?i:best,0);
+   const next=tiles[Math.max(0,Math.min(tiles.length-1,nearest+direction))];
+   rail.scrollBy({left:next.getBoundingClientRect().left-edge,behavior:reduce.matches?'instant':'smooth'});
+  };
+  steps.forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.roomStep))));
+  rail.addEventListener('scroll',update,{passive:true});
+  rail.addEventListener('keydown',e=>{
+   if(e.target!==rail||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();go(e.key==='ArrowLeft'?-1:1);
+  });
+  new ResizeObserver(update).observe(rail);update();
+ }
  const rect=(el)=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
  const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,w:a.w+(b.w-a.w)*t,h:a.h+(b.h-a.h)*t});
  function probeLanding(scroll){
   // Measure the real, in-flow room, with its own viewport and scrollbar.
   // The layout is restored synchronously, before any frame can paint.
-  root.classList.add('cb-active');
+  room.classList.add('cb-current');root.classList.add('cb-active');
   try{
    move(0);
    const frame=rect(room);
    return {crop:rect(roomCrop),frame};
-  }finally{root.classList.remove('cb-active');move(scroll)}
+  }finally{root.classList.remove('cb-active');room.classList.remove('cb-current');move(scroll)}
  }
  const curve=(t)=>t*t*(3-2*t);
  const unit=(t)=>Math.max(0,Math.min(1,t));
@@ -1055,7 +1129,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
  function changeRoom(direction, animate, update, back, force=false){
   const incoming=direction==='in';
   const source=incoming?doorCrop:roomCrop, destination=incoming?roomCrop:doorCrop;
-  const first=rect(source), scroll=window.scrollY;
+  const first=source?rect(source):{w:0}, scroll=window.scrollY;
   const moving=animate&&first.w&&(incoming||back?.orchid?.w)&&(force||(control.checked&&!reduce.matches));
   // Stage the actual room above the actual gallery. There is no intermediate screen.
   const landing=incoming?probeLanding(scroll):null;
@@ -1086,7 +1160,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
   root.dataset.cbTransition=(float?'':'dissolve-')+direction;
   if(!incoming){
    update(); // Reveal the restored gallery behind the still-opaque room.
-   const real=rect(doorCrop);if(real.w)last=real;
+   const real=doorCrop&&rect(doorCrop);if(real?.w)last=real;
   }
   const duration=float?(phone.matches?550:980):450;
   let started=null,frame=0,settled=false,blendStart=0,blendRect=null;
@@ -1100,7 +1174,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
    if(settled)return;
    if(incoming){update();clearStage()}
    settled=true;
-   const measured=rect(destination);if(measured.w)last=measured;
+   const measured=destination&&rect(destination);if(measured?.w)last=measured;
   }
   function place(box){
    float.style.transform='translate3d('+box.x+'px,'+box.y+'px,0) scale('+(box.w/first.w)+','+(box.h/first.h)+')';
@@ -1113,7 +1187,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
     if(float&&last?.w)place(last);
    }finally{
     if(art)source.prepend(art);
-    source.classList.remove('cb-portal-held');destination.classList.remove('cb-portal-held');
+    source?.classList.remove('cb-portal-held');destination?.classList.remove('cb-portal-held');
     clearStage();
     layer.remove();portal=null;delete root.dataset.cbTransition;delete root.dataset.cbTransitionState;
     removeEventListener('resize',finish);
@@ -1144,21 +1218,26 @@ for(const room of document.querySelectorAll('.gallery-room')){
   };
   frame=requestAnimationFrame(paint);
  }
- function enter(a){
+ function enter(a,hash=a.hash){
   if(portal)return;
+  const next=routeFor(hash);if(!next)return;
+  bind(next);
   // The card names its motion explicitly. Choosing it plays this one glide
   // without changing the person's quieter setting for the rest of the House.
   const glide=a===door;
   returnPosition={y:window.scrollY,focus:a.closest('#menu-panel')?document.querySelector('.mast .menu'):a,fromDoor:glide,orchid:glide?rect(doorCrop):null};
   changeRoom('in',glide,()=>{
-   history.pushState(null,'','#chris-bell');sync();move(0);title.focus({preventScroll:true});
+   history.pushState(null,'',hash);sync();move(0);title.focus({preventScroll:true});
   },null,glide);
  }
  document.querySelectorAll('[data-cb-enter]').forEach(a=>a.addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();enter(a);
  }));
- stillEntry.addEventListener('click',()=>enter(stillEntry));
+ document.querySelectorAll('[data-room-still]').forEach(b=>{
+  const a=b.closest('.ende-room-tile').querySelector('[data-room-glide]');
+  b.hidden=false;b.addEventListener('click',()=>enter(b,a.hash));
+ });
  document.querySelectorAll('[data-cb-exit]').forEach(a=>a.addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();if(portal)return;
@@ -1166,13 +1245,13 @@ for(const room of document.querySelectorAll('.gallery-room')){
   changeRoom('out',!!back?.fromDoor&&rect(roomCrop).y<innerHeight&&rect(roomCrop).y+rect(roomCrop).h>0,()=>{
    history.pushState(null,'',back?'#chris-return':'#artist-rooms');sync();
    if(back){move(back.y);back.focus.focus({preventScroll:true});}
-   else{goToDoor();door.focus({preventScroll:true});}
+   else{goToDoor();door?.focus({preventScroll:true});}
   },back);
  }));
  window.addEventListener('hashchange',sync);
  window.addEventListener('popstate',sync);
  control.closest('.gallery-motion-bar').addEventListener('change',updateMotion);
- roomButton.addEventListener('click',()=>{control.checked=!control.checked;control.dispatchEvent(new Event('change',{bubbles:true}));updateMotion()});
+ document.querySelectorAll('.cb-motion').forEach(b=>b.addEventListener('click',()=>{control.checked=!control.checked;control.dispatchEvent(new Event('change',{bubbles:true}));updateMotion()}));
  const both=document.querySelectorAll('.cb-details');
  both.forEach(details=>{
   const scroll=()=>{const top=details.getBoundingClientRect().top+window.scrollY-16;move(Math.max(0,top));};
@@ -1183,7 +1262,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
   details.querySelector('.cb-bottom-back').addEventListener('click',()=>{details.open=false;scroll();details.querySelector('summary').focus({preventScroll:true});});
  });
  sync();
- if(location.hash==='#chris-bell')requestAnimationFrame(()=>move(0));
+ if(rooms.some(r=>location.hash==='#'+r.id))requestAnimationFrame(()=>move(0));
 })();
 </script><script id="ende-desktop-splash-measure">
 (()=>{

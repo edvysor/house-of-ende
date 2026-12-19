@@ -1,7 +1,7 @@
 const base=new URL(self.registration.scope);
-const entry=new URL('./index.html','./art/square-tree.webp','./art/dust-bowl.png','./art/indiana-avenue.png','./art/brothers-ferguson.png','./art/orchid.webp','./art/flower-girl.png','./art/au-naturel.png','./art/oracle.png',base).href;
+const entry=new URL('./index.html',base).href;
 const prefix='house-of-ende:'+base.pathname+':';
-const name=prefix+'launch-gallery-c-me-01';
+const name=prefix+'launch-room-cards-02';
 const assets=['./index.html','./art/square-tree.webp','./art/dust-bowl.png','./art/indiana-avenue.png','./art/brothers-ferguson.png','./art/orchid.webp','./art/flower-girl.png','./art/au-naturel.png','./art/oracle.png','./manifest.webmanifest','./favicon.ico','./icons/house-e-v4-192.png','./icons/house-e-v4-512.png','./icons/house-e-v4-maskable-512.png','./icons/house-e-v4-apple-touch.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(name);
