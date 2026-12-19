@@ -651,7 +651,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
  .ende-room-rail-many .cb-door-link{border-radius:22px;overflow:hidden;background:linear-gradient(145deg,var(--room-card-light,#f2e9ef),var(--room-card-base,#e6d8e4));box-shadow:8px 13px 24px -13px #6650627a,-5px -5px 12px #fff9,inset 0 1px 1px #fff9}
 }
 @property --room-card-base {syntax:"<color>"; inherits:true; initial-value:#e6d8e4}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><a class="mark" href="#main" aria-label="House of ENDE home">HOUSE OF ENDE</a><button class="menu" aria-expanded="false" aria-controls="menu-panel">Menu <i aria-hidden="true"></i></button></header><div class="overlay" id="menu-panel" hidden><span class="micro">Explore the House</span><nav aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a></nav><button type="button" id="ende-install">Add to your device</button></div><main id="main"><noscript><style>.menu{display:none}.progress{display:none}</style><nav class="noscript-nav" aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a></nav></noscript><div class="ende-sunrise-scene"><div class="ende-sunrise-veil" aria-hidden="true"></div><section class="ende-splash" id="entrance" aria-labelledby="ende-wordmark">
+</style><link rel="stylesheet" href="./house-notes.css"><script src="./house-notes.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><a class="mark" href="#main" aria-label="House of ENDE home">HOUSE OF ENDE</a><button class="menu" aria-expanded="false" aria-controls="menu-panel">Menu <i aria-hidden="true"></i></button></header><div class="overlay" id="menu-panel" hidden><span class="micro">Explore the House</span><nav aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav><button type="button" id="ende-install">Add to your device</button></div><main id="main"><noscript><style>.menu{display:none}.progress{display:none}</style><nav class="noscript-nav" aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav></noscript><div class="ende-sunrise-scene"><div class="ende-sunrise-veil" aria-hidden="true"></div><section class="ende-splash" id="entrance" aria-labelledby="ende-wordmark">
  <h1 id="ende-wordmark" aria-label="HOUSE OF ENDE"><span class="ende-house-of" aria-hidden="true"><span><span class="ende-glyph">H</span><span class="ende-glyph">O</span><span class="ende-glyph">U</span><span class="ende-glyph">S</span><span class="ende-glyph">E</span></span> <span><span class="ende-glyph">O</span><span class="ende-glyph">F</span></span></span> <span class="ende-last" aria-hidden="true"><span class="ende-glyph">E</span><span class="ende-glyph">N</span><span class="ende-glyph">D</span><span class="ende-glyph">E</span></span></h1>
  <a class="ende-enter" href="#square-tree">Scroll to enter <span aria-hidden="true">↓</span></a>
 </section><section class="opening still-opening" id="square-tree" aria-label="House of ENDE opening still"><figure class="still-frame"><img src="./art/square-tree.webp" width="1152" height="2048" alt="An autumn tree shaped into a square ENDE emblem on a tiny island, with its complete reflection in still water beneath a pale sky." fetchpriority="high" decoding="sync"></figure></section></div>
@@ -792,6 +792,22 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
  <button type="button" data-room-step="-1" aria-controls="ende-room-rail" aria-label="Previous room">←</button>
  <button type="button" data-room-step="1" aria-controls="ende-room-rail" aria-label="Next room">→</button>
 </div>
+</section>
+<section class="ende-correspondence" id="house-notes" aria-labelledby="house-notes-title" tabindex="-1">
+  <div class="ende-correspondence-inner">
+    <div>
+      <span class="note-kicker">Correspondence / House Notes</span>
+      <h2 id="house-notes-title">A Note from the House</h2>
+      <p>When there’s a new work to see, an artist to meet, or a viewing to share, we’ll write.</p>
+      <a class="note-link" href="./notes/the-square-tree/">Read Note 01: The Square Tree&nbsp;<span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <div class="note-widget ml-embedded" data-form="x60pFy"></div>
+      <a class="note-fallback note-open-host" href="https://preview.mailerlite.io/forms/2877885/207295425350206902/share">Send me the next note&nbsp;<span aria-hidden="true">↗</span></a>
+      <a class="note-fallback note-trouble" hidden href="https://preview.mailerlite.io/forms/2877885/207295425350206902/share">Trouble with the form? Open it separately&nbsp;<span aria-hidden="true">↗</span></a>
+      <p class="note-quiet" id="house-notes-privacy">Your email is used for House Notes. MailerLite handles delivery. Confirm by email and unsubscribe anytime.</p>
+    </div>
+  </div>
 </section><footer class="gallery-end micro">House of ENDE · Indianapolis, Indiana</footer></main><main id="chris-bell" class="cb-room" data-artist-room data-work-prefix="chris-work-" aria-labelledby="cb-title">
 <header class="cb-mast"><a class="cb-exit" href="#artist-rooms" data-cb-exit><span aria-hidden="true">←</span> Back to gallery</a><span class="cb-house-mark">HOUSE OF ENDE</span><button type="button" class="cb-motion" id="cb-motion" aria-pressed="false">Less motion</button></header>
 <section class="cb-intro"><div class="cb-intro-text"><span class="cb-kicker">Artist Rooms / 01</span><h1 id="cb-title" tabindex="-1">C. Me</h1><p class="cb-presented">Chris Bell × House of ENDE</p><a href="#chris-work-1" class="cb-entry">Explore the works <span aria-hidden="true">↓</span></a></div><figure class="cb-lead"><div class="cb-entry-crop"><img src="./art/orchid.webp" width="1080" height="650" alt="Close-up of a violet orchid in Flower Girl"></div><figcaption>Orchid close-up / Flower Girl</figcaption></figure></section>
@@ -862,7 +878,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <label for="cb-camera-3" class="story-back" aria-hidden="true">Back to detail</label>
 </div></div>
 </article></section>
-<footer class="cb-end"><a href="#artist-rooms" data-cb-exit>Back to the House Gallery <span aria-hidden="true">↗</span></a></footer></main><script>
+<footer class="cb-end"><a href="#house-notes" data-cb-note>Leave with a note from the House <span aria-hidden="true">↗</span></a><a href="#artist-rooms" data-cb-exit>Back to the House Gallery <span aria-hidden="true">↗</span></a></footer></main><script>
 (function(){
   const menuBtn=document.querySelector('.menu');
   const overlay=document.getElementById('menu-panel');
@@ -1248,6 +1264,14 @@ for(const room of document.querySelectorAll('.gallery-room')){
    else{goToDoor();door?.focus({preventScroll:true});}
   },back);
  }));
+ document.querySelector('[data-cb-note]').addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||portal)return;
+  event.preventDefault();
+  returnPosition=null;
+  history.pushState(null,'','#house-notes');sync();
+  const notes=document.querySelector('#house-notes');
+  notes.focus({preventScroll:true});notes.scrollIntoView({behavior:'instant'});
+ });
  window.addEventListener('hashchange',sync);
  window.addEventListener('popstate',sync);
  control.closest('.gallery-motion-bar').addEventListener('change',updateMotion);

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://houseofende.com/notes/the-square-tree/">
+<link rel="icon" href="../../favicon.ico"><meta name="theme-color" content="#1b171c">
+<title>House of ENDE · A Note from the House / 01</title>
+<style>
+:root{color-scheme:dark;--ink:#211b1e;--paper:#f4ebdd;--edge:#b9a48b;--wall:#1b171c;--letter:#291e24;--quiet:#d2c0b4}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--wall)}
+body{margin:0;min-height:100vh;color:var(--paper);background:radial-gradient(ellipse 65% 570px at 50% 240px,#302430 0%,#201a22 58%,var(--wall) 100%);font-family:Arial,sans-serif}
+header{max-width:1040px;margin:auto;padding:26px clamp(20px,5vw,52px) 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cfb6a633;gap:12px}
+.wordmark,.eyebrow,.label{font:600 10px/1.55 Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase}
+.wordmark{font-size:12px;white-space:nowrap}.proof{color:var(--quiet);font-size:12px;text-align:right;text-underline-offset:4px}
+main{width:min(100% - 36px,710px);margin:auto;padding:clamp(32px,6vw,72px) 0 66px;text-align:center}
+.eyebrow{color:#d2c0b4;margin:0}.headline{font:400 clamp(37px,7vw,69px)/.98 Georgia,serif;letter-spacing:-.045em;margin:14px 0 12px}.subtitle{font:400 16px/1.45 Georgia,serif;color:#e7d9cd;margin:0}
+.stage{margin:clamp(31px,6vw,58px) auto 8px;width:min(100%,460px);perspective:1240px}
+.envelope{position:relative;display:block;width:100%;aspect-ratio:1.57;border:1px solid #a99480;border-radius:4px;isolation:isolate;cursor:pointer;background:linear-gradient(141deg,#e1cdb4,#bca58d);color:var(--ink);filter:drop-shadow(8px 24px 27px #0f0c12bc);padding:0;overflow:visible;text-align:center}
+.envelope:focus-visible,.skip:focus-visible,.replay:focus-visible{outline:2px solid #f4ebdd;outline-offset:7px}
+.insert,.flap,.crease,.seal{position:absolute;pointer-events:none}
+.insert{z-index:1;inset:9% 8% 10%;border:1px solid #b8a38e;border-radius:2px;background:#f4ebdd;transition:transform .72s cubic-bezier(.22,.67,.24,1) .22s}
+.flap{z-index:4;inset:0 0 43%;clip-path:polygon(0 0,100% 0,51% 100%,49% 100%);background:linear-gradient(165deg,#f0e2d2,#cfbba2);transform-origin:center top;transition:transform .74s cubic-bezier(.29,.54,.26,1);filter:drop-shadow(0 1px 2px #5f493c76)}
+.crease{z-index:2;inset:0;background:linear-gradient(150deg,#e9d7c2,#c6ad93);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0% 100%)}
+.seal{z-index:5;top:48%;left:50%;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(42px,11vw,61px);aspect-ratio:1;border:1px solid #9b7d78;border-radius:50%;background:radial-gradient(circle at 35% 27%,#67474d,#33232c 87%);box-shadow:0 3px 7px #4a3038a3,inset 0 0 0 3px #cab3a82b;color:#f1e1cf;font:400 26px/1 Georgia,serif;transition:opacity .24s,transform .38s}
+.seal svg{width:42%;height:42%}
+.envelope-caption{position:absolute;z-index:3;left:0;right:0;bottom:12%;text-align:center;color:#43332c;font:600 9px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.opened .seal{opacity:0;transform:translate(-50%,-67%)}.opened .flap{transform:rotateX(171deg);z-index:0}.opened .insert{transform:translateY(-44%)}
+.controls{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:18px}
+.hint,.skip,.replay{color:var(--paper);font:600 12px/1.4 Arial,sans-serif;letter-spacing:.035em}
+.hint{margin:0 0 2px}.skip,.replay{border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:45px;padding:0 12px}
+.skip{color:var(--quiet);font-weight:400}
+[hidden]{display:none!important}
+.letter{margin:clamp(28px,6vw,52px) auto 0;max-width:620px;padding:clamp(22px,6vw,60px);background:#f4ebdd;color:var(--letter);border:1px solid #cfb593;box-shadow:0 23px 50px #110d14b0;text-align:left;transform-origin:50% 0}
+.letter.unfold{animation:unfold .78s cubic-bezier(.22,.65,.24,1) both}
+@keyframes unfold{from{opacity:.45;transform:perspective(1400px) rotateX(-71deg) translateY(-12px)}to{opacity:1;transform:none}}
+.letter:focus{outline:none}
+.letter .label{color:#625249}.letter h2{font:400 clamp(36px,7vw,64px)/.98 Georgia,serif;margin:12px 0 26px;letter-spacing:-.055em}
+figure{margin:0 auto 27px;text-align:center}figure img{display:block;width:min(100%,310px);aspect-ratio:6/7;height:auto;object-fit:cover;object-position:center 70%;margin:auto;border:1px solid #7d6b56}figcaption{font:600 9px/1.55 Arial,sans-serif;color:#6b5849;letter-spacing:.14em;text-transform:uppercase;margin-top:9px}
+.letter p{font:400 clamp(17px,2.8vw,19px)/1.58 Georgia,serif;margin:0 0 1em}
+.sign{padding:7px 0 14px}.sign strong{font:400 25px/1.3 Georgia,serif}.sign span{display:block;margin-top:4px}
+.letter a{color:#473247;font:600 12px/1.4 Arial,sans-serif;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.sign{padding:0;margin-top:26px}.sign img{display:block;width:142px;max-width:54%;height:auto;aspect-ratio:auto}.sign span{margin-top:6px}.river-return{display:inline-block;margin-top:2px}</style>
+</head>
+<body>
+<header><span class="wordmark">House of ENDE</span><a class="proof" href="../../">Back to the House</a></header>
+<main>
+<section id="cover" aria-labelledby="coverTitle">
+<p class="eyebrow">Correspondence / 01</p>
+<h1 class="headline" id="coverTitle">A Note from the House</h1>
+<p class="subtitle">Indianapolis, Indiana</p>
+<div class="stage">
+<button type="button" id="open" class="envelope" aria-label="Open the invitation" aria-controls="letter" aria-expanded="false">
+<span class="insert"></span><span class="crease"></span><span class="flap"></span>
+<span class="seal"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M6 5h21l-3 4H11v5h13l-3 4H11v5h16v4H6z"/></svg></span>
+<span class="envelope-caption" aria-hidden="true">House of ENDE</span>
+</button>
+</div>
+<div class="controls"><p class="hint" aria-hidden="true">Open the invitation</p><button class="skip" id="skip" type="button">Read without motion</button></div>
+</section>
+<article class="letter" id="letter" tabindex="-1" aria-labelledby="letterTitle" hidden>
+<div class="label">A Note from the House / 01</div><h2 id="letterTitle">The Square Tree</h2>
+<figure><img alt="The Square Tree and its full reflection in the White River" src="../../art/square-tree.webp" width="1152" height="2048"><figcaption>White River · Indianapolis</figcaption></figure>
+<p>I’m the fifth generation of my family in Indianapolis. There are things I know about this city because I have lived here, and things I am only now learning to see.</p><p>Indianapolis has a rhythm of its own: Indiana limestone against glass, art worth lingering over, and music worth staying out for. For all of that, it still feels like a small town to me. I can take the same road I’ve taken for years and still find a reason to look up.</p><p>On 38th Street, the art museum and its gardens are to the north. To the south, there is the White River. Most days, the tree looks as though it has rooted itself in the water. When the river recedes, you can see the small patch of earth that’s been holding it all along.</p><p>People go a long way to find that kind of quiet. I catch it in a glance on a road I drive in the course of an ordinary day. The city has not gone quiet. It’s still moving around me. And for a moment, I can see something of its grandeur that has nothing to do with how tall it has built.</p><p>I wanted you to see the Square Tree before I told you what it meant. It’s the first thing you encounter at House of ENDE because it’s how I came to this work: by looking again at the place I thought I knew.</p><a class="river-return" href="../../#square-tree">See the river again ↗</a><div class="sign"><img class="signature" src="./signature.webp" alt="David" width="142" height="62"><span class="label">House of ENDE</span></div>
+</article>
+<button type="button" class="replay" id="replay" hidden>Fold the invitation</button>
+</main>
+<script>
+const cover=document.querySelector('#cover'),open=document.querySelector('#open'),letter=document.querySelector('#letter'), replay=document.querySelector('#replay'), skip=document.querySelector('#skip');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let pending=false,timer;
+function show(animate){
+ if(!letter.hidden)return;
+ clearTimeout(timer);pending=false;open.setAttribute('aria-expanded','true');cover.hidden=true;
+ letter.hidden=false;letter.classList.toggle('unfold',animate);replay.hidden=false;
+ letter.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});
+}
+open.addEventListener('click',()=>{
+ if(reduce.matches){show(false);return}if(pending)return;pending=true;
+ cover.classList.add('opened');open.setAttribute('aria-label','Opening invitation');
+ timer=setTimeout(()=>show(true),745);
+});
+skip.addEventListener('click',()=>show(false));
+reduce.addEventListener?.('change',()=>{if(pending&&reduce.matches)show(false)});
+replay.addEventListener('click',()=>{
+ letter.hidden=true;letter.classList.remove('unfold');replay.hidden=true;
+ cover.classList.remove('opened');cover.hidden=false;open.setAttribute('aria-label','Open the invitation');open.setAttribute('aria-expanded','false');open.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});
+});
+</script>
+</body>
+</html>
