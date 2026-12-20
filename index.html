@@ -651,11 +651,120 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
  .ende-room-rail-many .cb-door-link{border-radius:22px;overflow:hidden;background:linear-gradient(145deg,var(--room-card-light,#f2e9ef),var(--room-card-base,#e6d8e4));box-shadow:8px 13px 24px -13px #6650627a,-5px -5px 12px #fff9,inset 0 1px 1px #fff9}
 }
 @property --room-card-base {syntax:"<color>"; inherits:true; initial-value:#e6d8e4}
-</style><link rel="stylesheet" href="./house-notes.css"><script src="./house-notes.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><a class="mark" href="#main" aria-label="House of ENDE home">HOUSE OF ENDE</a><button class="menu" aria-expanded="false" aria-controls="menu-panel">Menu <i aria-hidden="true"></i></button></header><div class="overlay" id="menu-panel" hidden><span class="micro">Explore the House</span><nav aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav><button type="button" id="ende-install">Add to your device</button></div><main id="main"><noscript><style>.menu{display:none}.progress{display:none}</style><nav class="noscript-nav" aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav></noscript><div class="ende-sunrise-scene"><div class="ende-sunrise-veil" aria-hidden="true"></div><section class="ende-splash" id="entrance" aria-labelledby="ende-wordmark">
+</style><link rel="stylesheet" href="./house-notes.css"><style id="ende-first-visit">
+.ende-arrival-cue,html.ende-dawn .ende-arrival-cue{position:absolute;inset:auto 16px clamp(22px,6svh,76px);z-index:4;display:grid;justify-items:center;gap:6px;color:#f2ece0;text-align:center;opacity:var(--intro-ink,1)}
+.ende-arrival-cue p{margin:0;text-wrap:balance;font-size:clamp(12px,1.2vw,15px);line-height:1.35;letter-spacing:.035em}
+.ende-splash .ende-arrival-cue .ende-enter,html.ende-dawn .ende-splash .ende-arrival-cue .ende-enter{position:relative;inset:auto;transform:none;opacity:1;width:max-content;letter-spacing:.14em;border-bottom:1px solid #f2ece075;text-decoration:none}
+html.ende-dawn .ende-sunrise-scene.intro-out .ende-arrival-cue{visibility:hidden}
+@media(prefers-reduced-motion:reduce){html.ende-dawn .ende-arrival-cue{opacity:1}html.ende-dawn .ende-sunrise-scene.intro-out .ende-arrival-cue{visibility:visible}}
+@media(max-height:500px){.ende-arrival-cue,html.ende-dawn .ende-arrival-cue{inset-block-end:12px;gap:2px}}
+.ende-reflection-pause{height:auto;min-height:clamp(84px,13svh,132px);padding:16px 6vw;display:grid;place-items:center}
+.ende-begin{min-height:44px;display:inline-flex;align-items:center;gap:14px;color:#514337;border-bottom:1px solid #a39180;text-decoration:none;font:500 13px/1.3 Arial,Helvetica,sans-serif}
+.ende-begin:hover{text-decoration:underline;text-underline-offset:4px}
+.room-visual .room-open-label{white-space:nowrap}
+@media(max-width:480px){.room-visual .room-line{flex-wrap:wrap;gap:0 10px}.room-visual .room-open-label{margin-inline-start:auto;font-size:12px}}
+.cb-door .cb-door-artist{font-size:14px;line-height:1.45;color:#503c4e}
+.ende-process{margin:0 0 20px;color:inherit}
+.ende-process summary{width:fit-content;min-height:44px;display:list-item;list-style-position:inside;align-content:center;cursor:pointer;font:500 13px/1.4 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.ende-process p{max-width:62ch;font:400 14px/1.55 Arial,Helvetica,sans-serif;margin:0 0 8px}
+.ende-begin:focus-visible,.ende-process summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style><style>
+/* Artist presentations and the House Notes reading room. */
+.clay-launch[hidden]{display:none!important}
+.clay-enhanced .camera-switch,.clay-enhanced .room-open-hit,.clay-enhanced .room-open-label{display:none}
+.clay-hit{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.clay-cue{background:transparent;border:0;cursor:pointer;padding:0;white-space:nowrap;color:#45392e}
+.clay-cue:hover span{text-decoration:underline;text-underline-offset:4px}
+.clay-hit:focus-visible{outline:2px solid #fcf0dc;outline-offset:-5px}
+.clay-cue:focus-visible{outline:2px solid #765b46;outline-offset:3px}
+html.clay-view-active{overflow:hidden;scrollbar-gutter:stable}
+.clay-view{--clay-ink:#f0e7d9;--clay-muted:#cbbba9;position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;background:transparent;color:var(--clay-ink)}
+.clay-view::backdrop{background:transparent}
+.clay-wall{position:absolute;inset:0;background:#201d1a}
+.clay-scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.clay-top{max-width:1300px;margin:auto;padding:8px clamp(18px,5vw,70px);display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff2b}
+.clay-top button,.clay-bottom{background:none;border:0;padding:0;color:inherit;font:500 13px/1.25 Arial,sans-serif;min-height:44px;cursor:pointer}
+.clay-top button:hover,.clay-bottom:hover{text-decoration:underline}
+.clay-top p{margin:0;color:var(--clay-muted);font:600 10px/1.35 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:right}
+.clay-stage{margin:0 auto;padding:clamp(22px,4vh,45px) 0 0;text-align:center;width:min(88%,1180px)}
+.clay-picture{display:block;margin:auto;border:0;padding:0;background:transparent;cursor:zoom-out;box-shadow:0 14px 34px #0008}
+.clay-picture img{display:block;margin:auto;width:100%;height:auto}
+.clay-stage figcaption{margin:12px auto 0;color:var(--clay-muted);font:400 12px/1.5 Arial,sans-serif}
+.clay-view h2.clay-title{margin:12px auto 5px;font:400 clamp(30px,4.9vw,55px)/1.08 Georgia,serif;letter-spacing:-.035em}
+.clay-down{min-height:44px;display:inline-flex;align-items:center;color:var(--clay-muted);font:500 12px/1.3 Arial,sans-serif;text-underline-offset:5px}
+.clay-text{max-width:880px;margin:auto;padding:0 clamp(18px,5vw,65px) 48px;color:var(--clay-ink)}
+.clay-text .editorial-room{display:block;padding:24px 0 20px;gap:0;margin:0;border:0}
+.clay-text .editorial-reading{max-width:64ch;margin:auto;color:inherit}
+.clay-text .context-kicker,.clay-text .editorial-reading>h2{display:none}
+.clay-text .editorial-reading :is(p,a,summary,blockquote,figcaption,.micro,.place,.artist-note-teaser){color:inherit}
+.clay-text .editorial-reading :is(.founder-note,.artwork-note,.artist-note){background:#ffffff0c;color:inherit}
+.clay-text .editorial-reading .founder-note,.clay-text .editorial-reading .artwork-note{padding:18px}
+.clay-text .editorial-reading :is(.editorial-sources,.artist-note,.next-exhibition){border-color:#ffffff38}
+.clay-text .clay-bottom{display:block;margin:10px auto 0}
+.clay-view :focus-visible{outline:2px solid #f0e7d9;outline-offset:4px}
+.clay-flight{position:absolute;overflow:hidden;z-index:5;top:0;left:0;pointer-events:none}
+.clay-flight img{position:absolute;display:block;top:0;left:0;max-width:none!important;max-height:none!important;margin:0}
+.clay-view.is-traveling .clay-picture{visibility:hidden}
+@media(max-width:560px){.clay-stage{width:90%}.clay-top{padding-inline:5vw}.clay-text .editorial-reading{padding:0}}
+/* The gallery's final room: paper, ink, and a reading invitation. */
+#house-notes.ende-correspondence{width:min(calc(100% - 36px),1040px);margin-top:clamp(60px,10vw,132px);margin-bottom:clamp(48px,8vw,112px);--note-ink:#30251e;--note-muted:#645449;--note-rule:#b6a494}
+#house-notes .ende-correspondence-inner{position:relative;padding:clamp(22px,6vw,65px);background:#f1e6d6;border:1px solid #bcab98;align-items:start;gap:clamp(24px,5vw,72px)}
+#house-notes .reading-intro{padding-top:3px}
+#house-notes h2{margin-top:15px}
+#house-notes .reading-intro>p{max-width:34ch}
+#house-notes .reading-edition{display:block;margin-top:23px;font:600 10px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#655348}
+#house-notes .note-link{font-family:Georgia,serif;font-size:17px;font-weight:400}
+#house-notes .reading-correspondence{border-left:1px solid var(--note-rule);padding-left:clamp(18px,4vw,45px)}
+#house-notes .reading-correspondence h3{font:400 clamp(22px,3vw,29px)/1.1 Georgia,serif;margin:12px 0;color:inherit}
+#house-notes .reading-correspondence>p:not(.note-quiet){max-width:34ch}
+#house-notes .reading-locator{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:var(--note-muted);font:600 10px/1.5 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+#house-notes .reading-locator:before{content:'';width:21px;height:1px;background:#8d765f}
+#house-notes .ml-form-embedSubmit button{background:#423124!important}
+#house-notes .ml-form-embedSubmit button:hover{background:#583e2c!important}
+@media(max-width:680px){#house-notes .reading-correspondence{border-left:0;border-top:1px solid var(--note-rule);padding:20px 0 0}}
+
+</style><style>.clay-view{--wall-rgb:34 30 27;--spill-rgb:128 96 65}
+.clay-view[data-artwork="avenue-detail"]{--wall-rgb:31 26 28;--spill-rgb:126 78 76}
+.clay-view[data-artwork="ferguson-detail"]{--wall-rgb:31 28 25;--spill-rgb:137 106 71}
+.clay-wall{background:radial-gradient(ellipse min(63vw,730px) min(62vh,620px) at 50% 36%,rgb(var(--spill-rgb) / .31) 0%,rgb(var(--wall-rgb)) 73%);background-color:rgb(var(--wall-rgb))}
+.clay-picture{box-shadow:0 20px 43px -12px #070504a3,0 0 32px -14px rgb(var(--spill-rgb) / .38)}
+.clay-top p{letter-spacing:.16em}
+.clay-stage figcaption{font-size:11px;letter-spacing:.025em}
+.clay-down{margin-top:5px}
+#house-notes .ende-correspondence-inner{display:block;text-align:center;width:100%;padding:clamp(37px,7vw,78px) 22px;background:linear-gradient(142deg,#f3eadc,#eadbc7);border:1px solid #bcab98}
+#house-notes .reading-intro{max-width:580px;margin:auto}
+#house-notes .reading-locator{justify-content:center}
+#house-notes .reading-intro>p{max-width:33ch;margin:0 auto 14px}
+#house-notes .note-link{font:500 13px/1.4 Arial,sans-serif;letter-spacing:.06em;gap:15px;border-bottom:1px solid #92765d;text-decoration:none}
+#house-notes .note-link:hover{text-decoration:underline}
+.letter-preview-dialog{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#1b171c}
+.letter-preview-dialog iframe{width:100%;height:100%;border:0;display:block}
+html.letter-preview-active{overflow:hidden}
+/* A traveling artwork owns the pixels until it reaches the original mount. */
+.room-window.clay-owned-by-flight :is(canvas,img){visibility:hidden!important}
+</style><style>#house-notes .note-envelope-mark{
+ display:block; margin:0 auto 21px; width:92px; aspect-ratio:1.57; position:relative;
+ background:linear-gradient(141deg,#e1cdb4,#bca58d); border:1px solid #a99480; border-radius:4px;
+ box-shadow:2px 7px 14px #513b3029;
+}
+.note-envelope-mark::before,.note-envelope-mark::after{content:"";position:absolute;inset:0}
+.note-envelope-mark::before{background:linear-gradient(150deg,#e9d7c2,#c6ad93);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.note-envelope-mark::after{inset:0 0 43%;background:linear-gradient(165deg,#f0e2d2,#cfbba2);clip-path:polygon(0 0,100% 0,51% 100%,49% 100%)}
+.note-envelope-mark svg{position:absolute;z-index:1;left:50%;top:48%;transform:translate(-50%,-50%);width:16px;height:16px;padding:4px;box-sizing:border-box;border-radius:50%;background:#493039;color:#f1e1cf}
+.letter-preview-dialog,.letter-preview-dialog iframe{background:transparent!important}
+.letter-preview-dialog{overflow:hidden}
+.letter-preview-dialog::backdrop{background:transparent;transition:background 530ms cubic-bezier(.32,.08,.18,1)}
+.letter-preview-dialog.is-lit::backdrop{background:#181519bd}
+#house-notes.note-in-flight .note-envelope-mark{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.letter-preview-dialog::backdrop{transition:none}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><a class="mark" href="#main" aria-label="House of ENDE home">HOUSE OF ENDE</a><button class="menu" aria-expanded="false" aria-controls="menu-panel">Menu <i aria-hidden="true"></i></button></header><div class="overlay" id="menu-panel" hidden><span class="micro">Explore the House</span><nav aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav><button type="button" id="ende-install">Add to your device</button></div><main id="main"><noscript><style>.menu{display:none}.progress{display:none}</style><nav class="noscript-nav" aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav></noscript><div class="ende-sunrise-scene"><div class="ende-sunrise-veil" aria-hidden="true"></div><section class="ende-splash" id="entrance" aria-labelledby="ende-wordmark">
  <h1 id="ende-wordmark" aria-label="HOUSE OF ENDE"><span class="ende-house-of" aria-hidden="true"><span><span class="ende-glyph">H</span><span class="ende-glyph">O</span><span class="ende-glyph">U</span><span class="ende-glyph">S</span><span class="ende-glyph">E</span></span> <span><span class="ende-glyph">O</span><span class="ende-glyph">F</span></span></span> <span class="ende-last" aria-hidden="true"><span class="ende-glyph">E</span><span class="ende-glyph">N</span><span class="ende-glyph">D</span><span class="ende-glyph">E</span></span></h1>
- <a class="ende-enter" href="#square-tree">Scroll to enter <span aria-hidden="true">↓</span></a>
+ <div class="ende-arrival-cue">
+  <p>An independent creative house rooted in Indianapolis.</p>
+  <a class="ende-enter" href="#square-tree">Enter the gallery <span aria-hidden="true">↓</span></a>
+ </div>
 </section><section class="opening still-opening" id="square-tree" aria-label="House of ENDE opening still"><figure class="still-frame"><img src="./art/square-tree.webp" width="1152" height="2048" alt="An autumn tree shaped into a square ENDE emblem on a tiny island, with its complete reflection in still water beneath a pale sky." fetchpriority="high" decoding="sync"></figure></section></div>
-<div class="ende-reflection-pause" aria-hidden="true"></div>
+<div class="ende-reflection-pause"><a href="#artwork-detail" class="ende-begin">Begin with the Dust Bowl <span aria-hidden="true">→</span></a></div>
 <div class="gallery-motion-bar">
  <label class="gallery-switch">
   <input type="checkbox" role="switch" id="gallery-motion-switch" checked aria-labelledby="gallery-motion-label">
@@ -684,7 +793,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
  if(preference.addEventListener)preference.addEventListener('change',deviceChanged);
  else preference.addListener?.(deviceChanged);
 })();</script>
-<section class="gallery-room first-room" id="artwork-detail" style="scroll-margin-top:22px">
+<section class="gallery-room first-room" id="artwork-detail" tabindex="-1" aria-label="Exhibition 001: The Dust Bowl" style="scroll-margin-top:22px">
 <input class="camera-switch" type="checkbox" id="camera-001" aria-label="Show full artwork and story: The Dust Bowl" aria-controls="reading-001">
 <div class="room-visual" data-crop="374,228,565,308" style="--crop-h:0.545132743;--full-h:1.000000000;--image-w:2.219469027;--crop-x:-0.661946903;--crop-y:-0.403539823">
 <div class="room-mount"><div class="room-window">
@@ -693,7 +802,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 </div></div>
 <div class="room-line">
 <span><span class="micro room-index">Exhibition 001</span><span class="room-title">The Dust Bowl</span></span>
-<label for="camera-001" class="room-open-label room-action" aria-hidden="true">Open exhibition <b>+</b></label>
+<label for="camera-001" class="room-open-label room-action" aria-hidden="true">See the full artwork <b aria-hidden="true">+</b></label>
 </div>
 <label for="camera-001" class="room-close-label room-action" aria-hidden="true">Back to detail <b>←</b></label>
 </div>
@@ -704,6 +813,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <h2 id="exhibition-title">The Dust<br>Bowl</h2>
 <p class="place">Lockefield Gardens, Indianapolis.</p>
 <p class="exhibition-credit">Clay Northington × House of ENDE</p>
+<details class="ende-process"><summary>How this work was made</summary><p>Clay Northington directed the composition, using the Dust Bowl’s court, bare rims and team colors as references. The image was created using generative AI and refined through successive revisions. It is an imagined scene, not an archival image.</p></details>
 <p class="story-copy">On Colton Street at the south end of Lockefield Gardens, the original Dust Bowl was a court of cinder and gravel. The rims had no nets. Young players from the neighborhood came to play after school.</p>
 <p class="story-copy">Lockefield Gardens opened in 1938 to Black residents in a segregated Indianapolis. In 1940, Lockefield resident Anthony Watkins organized neighborhood basketball and football leagues. James “Bruiser” Gaines carried that work forward, and Ray Crowe helped young players develop their basketball skills and learn teamwork.</p>
 <aside class="artwork-note" aria-label="Historical context"><span class="micro">Historical context</span><p>In 1956, Crispus Attucks beat Lafayette Jefferson to repeat as state champion and finish 31–0. The colors in <em>The Space Between</em> recall those teams. The scene itself is imagined.</p></aside>
@@ -727,7 +837,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 </div></div>
 <div class="room-line">
 <span><span class="micro room-index">Exhibition 002</span><span class="room-title">Indiana Avenue</span></span>
-<label for="camera-002" class="room-open-label room-action" aria-hidden="true">Open exhibition <b>+</b></label>
+<label for="camera-002" class="room-open-label room-action" aria-hidden="true">See the full artwork <b aria-hidden="true">+</b></label>
 </div>
 <label for="camera-002" class="room-close-label room-action" aria-hidden="true">Back to detail <b>←</b></label>
 </div>
@@ -738,6 +848,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <h2 id="avenue-title">Indiana<br>Avenue</h2>
 <p class="place">An expression of elegance, ingenuity, and belonging.</p>
 <p class="exhibition-credit">Clay Northington × House of ENDE</p>
+<details class="ende-process"><summary>How this work was made</summary><p>Clay Northington directed the composition around the figure and the landmarks of Indiana Avenue. The image was created using generative AI and refined through successive revisions. It interprets the Avenue rather than documenting one particular evening.</p></details>
 <p class="story-copy">There was a time in Indianapolis when an evening on the Avenue was an occasion unto itself. Duke Ellington played the Sunset Terrace. Wes Montgomery played at Henri’s Café Lounge with his brothers and drummer Willis Kirk. In a segregated Indianapolis, the community built a cultural center of its own around places like the Walker Theatre and the offices of the <em>Indianapolis Recorder</em>.</p>
 <figure class="avenue-quotation"><blockquote>“What I remember about the Avenue was a sense of possibility.”</blockquote><figcaption><a href="https://www.ipm.org/show/nightlights/2019-09-10/indiana-avenue-from-glory-to-decline">Mari Evans, Indianapolis poet and educator, quoted by WFIU Public Radio.</a></figcaption></figure>
 <details class="artist-note">
@@ -760,7 +871,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 </div></div>
 <div class="room-line">
 <span><span class="micro room-index">Exhibition 003</span><span class="room-title">The Brothers Ferguson</span></span>
-<label for="camera-003" class="room-open-label room-action" aria-hidden="true">Open exhibition <b>+</b></label>
+<label for="camera-003" class="room-open-label room-action" aria-hidden="true">See the full artwork <b aria-hidden="true">+</b></label>
 </div>
 <label for="camera-003" class="room-close-label room-action" aria-hidden="true">Back to detail <b>←</b></label>
 </div>
@@ -771,6 +882,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <h2>The Brothers Ferguson</h2>
 <p class="place">Two brothers and the places they made possible.</p>
 <p class="exhibition-credit">Clay Northington × House of ENDE</p>
+<details class="ende-process"><summary>How this work was made</summary><p>Clay Northington directed the composition around the brothers at a printer’s table, bringing their clubs, bowling alley and printing work into one scene. The image was created using generative AI and refined through successive revisions. The scene is imagined.</p></details>
 <p class="story-copy">Sea Ferguson operated the Cotton Club; Denver ran the Sunset Terrace. At Sea’s Fun Bowl on North West Street, bowlers gathered for a national tournament in 1942. On and around Indiana Avenue, the brothers made room for people to play, perform and gather.</p>
 <details class="artist-note">
 <summary><span class="artist-note-intro"><span class="micro">A Note from the Artist</span><span class="artist-note-teaser">A printer’s proof and the light that connects the places.</span></span><span class="artist-note-mark" aria-hidden="true"></span></summary>
@@ -785,7 +897,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <section class="cb-door" id="artist-rooms" aria-label="Artist Rooms">
 
 <div class="ende-room-rail" id="ende-room-rail">
- <div class="ende-room-tile"><a class="cb-door-link" href="#chris-bell" data-cb-enter data-room-glide><span class="cb-entry-crop" aria-hidden="true"><img src="./art/orchid.webp" alt="" width="1080" height="650" loading="lazy"></span><span class="cb-door-copy"><span class="cb-kicker">Artist Rooms / 01</span><strong id="cb-door-title">C. Me</strong><span class="cb-door-cta">Enter with orchid motion <span aria-hidden="true">↗</span></span></span></a>
+ <div class="ende-room-tile"><a class="cb-door-link" href="#chris-bell" data-cb-enter data-room-glide><span class="cb-entry-crop" aria-hidden="true"><img src="./art/orchid.webp" alt="" width="1080" height="650" loading="lazy"></span><span class="cb-door-copy"><span class="cb-kicker">Artist Rooms / 01</span><strong id="cb-door-title">C. Me</strong><span class="cb-door-artist">An artist room by Chris Bell</span><span class="cb-door-cta">Enter C. Me <span aria-hidden="true">↗</span></span></span></a>
 <button type="button" id="cb-enter-still" data-room-still hidden>Enter without the glide</button></div>
 </div>
 <div class="ende-room-nav" hidden aria-label="Browse artist rooms">
@@ -794,20 +906,12 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 </div>
 </section>
 <section class="ende-correspondence" id="house-notes" aria-labelledby="house-notes-title" tabindex="-1">
-  <div class="ende-correspondence-inner">
-    <div>
-      <span class="note-kicker">Correspondence / House Notes</span>
-      <h2 id="house-notes-title">A Note from the House</h2>
-      <p>When there’s a new work to see, an artist to meet, or a viewing to share, we’ll write.</p>
-      <a class="note-link" href="./notes/the-square-tree/">Read Note 01: The Square Tree&nbsp;<span aria-hidden="true">↗</span></a>
-    </div>
-    <div>
-      <div class="note-widget ml-embedded" data-form="x60pFy"></div>
-      <a class="note-fallback note-open-host" href="https://preview.mailerlite.io/forms/2877885/207295425350206902/share">Send me the next note&nbsp;<span aria-hidden="true">↗</span></a>
-      <a class="note-fallback note-trouble" hidden href="https://preview.mailerlite.io/forms/2877885/207295425350206902/share">Trouble with the form? Open it separately&nbsp;<span aria-hidden="true">↗</span></a>
-      <p class="note-quiet" id="house-notes-privacy">Your email is used for House Notes. MailerLite handles delivery. Confirm by email and unsubscribe anytime.</p>
-    </div>
-  </div>
+ <div class="ende-correspondence-inner"><div class="reading-intro">
+  <span class="note-envelope-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M6 5h21l-3 4H11v5h13l-3 4H11v5h16v4H6z"/></svg></span><span class="reading-locator">A Note from the House</span>
+  <h2 id="house-notes-title">The Square Tree</h2>
+  <p>On finding quiet in the middle of Indianapolis.</p>
+  <a class="note-link" href="./notes/the-square-tree/">Read the letter <span aria-hidden="true">→</span></a>
+ </div></div>
 </section><footer class="gallery-end micro">House of ENDE · Indianapolis, Indiana</footer></main><main id="chris-bell" class="cb-room" data-artist-room data-work-prefix="chris-work-" aria-labelledby="cb-title">
 <header class="cb-mast"><a class="cb-exit" href="#artist-rooms" data-cb-exit><span aria-hidden="true">←</span> Back to gallery</a><span class="cb-house-mark">HOUSE OF ENDE</span><button type="button" class="cb-motion" id="cb-motion" aria-pressed="false">Less motion</button></header>
 <section class="cb-intro"><div class="cb-intro-text"><span class="cb-kicker">Artist Rooms / 01</span><h1 id="cb-title" tabindex="-1">C. Me</h1><p class="cb-presented">Chris Bell × House of ENDE</p><a href="#chris-work-1" class="cb-entry">Explore the works <span aria-hidden="true">↓</span></a></div><figure class="cb-lead"><div class="cb-entry-crop"><img src="./art/orchid.webp" width="1080" height="650" alt="Close-up of a violet orchid in Flower Girl"></div><figcaption>Orchid close-up / Flower Girl</figcaption></figure></section>
@@ -819,7 +923,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <label for="cb-camera-1" class="room-open-hit" aria-hidden="true"></label>
 </div></div>
 <div class="room-line"><span><span class="micro room-index">See Me / 01</span><span class="room-title">Flower Girl</span></span>
-<label for="cb-camera-1" class="room-open-label room-action" aria-hidden="true">Open work <b>+</b></label></div>
+<label for="cb-camera-1" class="room-open-label room-action" aria-hidden="true">See the full artwork <b aria-hidden="true">+</b></label></div>
 <label for="cb-camera-1" class="room-close-label room-action" aria-hidden="true">Back to detail <b>←</b></label>
 </div>
 <div class="css-room-story" id="cb-reading-1"><div>
@@ -827,6 +931,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <div class="micro context-kicker">Artist Room 01<br>See Me / 01</div>
 <div class="editorial-reading"><h2>Flower Girl</h2>
 <p class="exhibition-credit">Chris Bell × House of ENDE</p>
+<details class="ende-process"><summary>How this work was made</summary><p>Artwork by Chris Bell. House of ENDE selected the orchid detail and extended the hair and background at the edges for the expanded web view. The source artwork is unchanged.</p></details>
 <p class="story-copy">The orchids carry almost all the color. They sit across the eyes, so the mouth, the rim of light on the shoulders, and the dark shape of the hair do the work a gaze usually would.</p>
 
 <div class="founder-note"><span class="micro">A note from the House</span><p>The flowers invite a closer look, but they don’t give the face away. We chose to begin here because being seen and being known are not the same thing.</p></div>
@@ -841,7 +946,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <label for="cb-camera-2" class="room-open-hit" aria-hidden="true"></label>
 </div></div>
 <div class="room-line"><span><span class="micro room-index">See Me / 02</span><span class="room-title">Au Naturel</span></span>
-<label for="cb-camera-2" class="room-open-label room-action" aria-hidden="true">Open work <b>+</b></label></div>
+<label for="cb-camera-2" class="room-open-label room-action" aria-hidden="true">See the full artwork <b aria-hidden="true">+</b></label></div>
 <label for="cb-camera-2" class="room-close-label room-action" aria-hidden="true">Back to detail <b>←</b></label>
 </div>
 <div class="css-room-story" id="cb-reading-2"><div>
@@ -849,6 +954,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <div class="micro context-kicker">Artist Room 01<br>See Me / 02</div>
 <div class="editorial-reading"><h2>Au Naturel</h2>
 <p class="exhibition-credit">Chris Bell × House of ENDE</p>
+<details class="ende-process"><summary>How this work was made</summary><p>Artwork by Chris Bell. House of ENDE selected the detail and extended the gown and floor at the edge for the expanded web view. The source artwork is unchanged.</p></details>
 <p class="story-copy">The figure turns away while the fabric trails in the opposite direction. Rust, cream, and blue move from the cloth into the tiled floor and the wall behind her.</p>
 
 <div class="founder-note"><span class="micro">A note from the House</span><p>The figure doesn’t turn for the viewer. We placed this work in the middle to give that choice room. The cloth carries our eye across the floor; her attention remains her own.</p></div>
@@ -863,7 +969,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <label for="cb-camera-3" class="room-open-hit" aria-hidden="true"></label>
 </div></div>
 <div class="room-line"><span><span class="micro room-index">See Me / 03</span><span class="room-title">Oracle</span></span>
-<label for="cb-camera-3" class="room-open-label room-action" aria-hidden="true">Open work <b>+</b></label></div>
+<label for="cb-camera-3" class="room-open-label room-action" aria-hidden="true">See the full artwork <b aria-hidden="true">+</b></label></div>
 <label for="cb-camera-3" class="room-close-label room-action" aria-hidden="true">Back to detail <b>←</b></label>
 </div>
 <div class="css-room-story" id="cb-reading-3"><div>
@@ -871,6 +977,7 @@ html.cb-less .cb-room .css-room-story{transition:none!important}
 <div class="micro context-kicker">Artist Room 01<br>See Me / 03</div>
 <div class="editorial-reading"><h2>Oracle</h2>
 <p class="exhibition-credit">Chris Bell × House of ENDE</p>
+<details class="ende-process"><summary>How this work was made</summary><p>Artwork by Chris Bell. House of ENDE selected the detail and extended the framing around the hood and shoulders for the expanded web view. The source artwork is unchanged.</p></details>
 <p class="story-copy">Light picks out the lines around the eyes and the fine strands of hair. The dark hood keeps the frame quiet. The eyes have nowhere else to go but toward us.</p>
 
 <div class="founder-note"><span class="micro">A note from the House</span><p>After two works that withhold the gaze, we end with someone who looks straight back. Nothing asks us to look away. This is where See Me stops sounding like a title and starts sounding like an instruction.</p></div>
@@ -1352,5 +1459,186 @@ for(const room of document.querySelectorAll('.gallery-room')){
  if(!local&&window.isSecureContext&&'serviceWorker' in navigator){
   addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('ENDE offline setup unavailable',err)),{once:true});
  }
+})();
+</script><script>
+(() => {
+ 'use strict';
+ const root=document.documentElement;
+ const motion=document.getElementById('gallery-motion-switch');
+ const view=document.createElement('dialog');
+ if(!motion || typeof view.showModal!=='function')return;
+ const ids=['artwork-detail','avenue-detail','ferguson-detail'];
+ const words=(s)=>s.textContent.trim();
+ view.className='clay-view';
+ view.setAttribute('aria-labelledby','clay-view-title');
+ view.innerHTML='<div class="clay-wall" aria-hidden="true"></div><div class="clay-scroll"><header class="clay-top"><button type="button" class="clay-return">← Back to detail</button><p></p></header><figure class="clay-stage"><button type="button" class="clay-picture" aria-label="Back to artwork detail"><img alt=""></button><h2 class="clay-title" id="clay-view-title"></h2><figcaption>Select the artwork to return to the detail.</figcaption><a href="#clay-text" class="clay-down">Read about the work ↓</a></figure><section id="clay-text" class="clay-text" tabindex="-1" aria-label="Artwork notes"><div class="clay-editorial"></div><button type="button" class="clay-bottom">← Back to detail</button></section></div><div class="clay-flight" aria-hidden="true"><img alt=""></div>';
+ document.body.append(view);
+ const find=s=>view.querySelector(s);
+ const wall=find('.clay-wall'), scroll=find('.clay-scroll'), picture=find('.clay-picture'), full=find('.clay-picture img'), flight=find('.clay-flight'), flightImage=find('.clay-flight img'), reading=find('.clay-text'), editorial=find('.clay-editorial'), back=find('.clay-return');
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=null,phase='closed';
+ const visible=r=>r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0;
+ const reduced=()=>media.matches||!motion.checked||!flight.animate;
+ const box=(el)=>el.getBoundingClientRect();
+ const pos=r=>({transform:'translate('+r.left+'px,'+r.top+'px)',width:r.width+'px',height:r.height+'px'});
+ const imageFrame=(w,h,x,y)=>({width:w+'px',height:h+'px',transform:'translate('+x+'px,'+y+'px)'});
+ const frames=(s)=>{
+  const [x,y,w,h]=s.crop;
+  const from=box(s.win),to=box(picture);
+  const start=imageFrame(from.width*s.width/w,from.height*s.height/h,-from.width*x/w,-from.height*y/h);
+  const end=imageFrame(to.width,to.height,0,0);
+  return {from,to,start,end};
+ };
+ const styles=(el,o)=>Object.assign(el.style,o);
+ async function transit(s,opening){
+  const frame=frames(s);
+  const useFlight=!reduced()&&visible(frame.from)&&visible(frame.to)&&s.img.complete&&s.img.naturalWidth>0;
+  view.dataset[opening?'entryMotion':'returnMotion']=reduced()?'still':useFlight?'shared':'fade';
+  if(reduced())return;
+  const duration=useFlight?(opening?1140:850):240;
+  const direction=opening?[0,1]:[1,0];
+  const opts={duration,easing:'cubic-bezier(.32,.08,.18,1)',fill:'both'};
+  const effects=[wall.animate(direction.map(opacity=>({opacity})),opts),scroll.animate(direction.map(opacity=>({opacity})),{...opts,duration:useFlight?duration*.78:duration})];
+  if(useFlight){
+   if(opening){
+    for(const el of view.querySelectorAll('.clay-top,.clay-title,.clay-stage figcaption,.clay-down')){
+     effects.push(el.animate([{opacity:0},{opacity:0,offset:.57},{opacity:1}],{duration,easing:'ease-out',fill:'both'}));
+    }
+   }
+   view.classList.add('is-traveling');
+   flight.hidden=false;
+   s.win.classList.add('clay-owned-by-flight');
+   const a=pos(frame.from),b=pos(frame.to);
+   styles(flight,opening?a:b);styles(flightImage,opening?frame.start:frame.end);
+   effects.push(flight.animate(opening?[a,b]:[b,a],opts));
+   effects.push(flightImage.animate(opening?[frame.start,frame.end]:[frame.end,frame.start],opts));
+  }
+  const stop=()=>effects.forEach(a=>a.finish());
+  media.addEventListener?.('change',stop,{once:true});
+  try{await Promise.all(effects.map(a=>a.finished.catch(()=>{})));}
+  finally{
+   media.removeEventListener?.('change',stop);
+   if(!opening){
+    wall.style.opacity='0';scroll.style.opacity='0';
+    if(useFlight){styles(flight,pos(frame.from));styles(flightImage,frame.start);}
+   }
+   effects.forEach(a=>a.cancel());
+   if(opening){
+    view.classList.remove('is-traveling');flight.hidden=true;
+    s.win.classList.remove('clay-owned-by-flight');
+   }
+  }
+ }
+ async function open(s,trigger){
+  if(phase!=='closed')return;
+  phase='opening';active={...s,trigger,y:scrollY};
+  const ratio=s.width/s.height;
+  const title=words(s.section.querySelector('.room-title'));
+  view.dataset.artwork=s.section.id;
+  find('.clay-title').textContent=title;
+  find('.clay-top p').textContent=words(s.section.querySelector('.room-index'))+' / Clay Northington';
+  picture.style.width='min(100%, '+(ratio*64)+'svh, '+(ratio*850)+'px)';
+  picture.setAttribute('aria-label','Return to detail: '+title);
+  full.width=s.width;full.height=s.height;full.alt=s.img.alt;
+  full.src=flightImage.src=s.img.currentSrc||s.img.src;
+  active.slot=document.createComment('artwork story');
+  s.story.before(active.slot);editorial.append(s.story);
+  wall.style.opacity='';scroll.style.opacity='';
+  root.classList.add('clay-view-active');view.showModal();
+  scroll.scrollTop=0;
+  back.focus({preventScroll:true});
+  try{await transit(active,true);}finally{phase='open';}
+ }
+ async function close(next){
+  if(phase!=='open')return;
+  phase='closing';
+  const s=active;
+  try{await transit(s,false);}
+  finally{
+   view.close();root.classList.remove('clay-view-active');
+   s.slot.replaceWith(s.story);
+   view.classList.remove('is-traveling');flight.hidden=true;
+   s.win.classList.remove('clay-owned-by-flight');
+   phase='closed';active=null;
+   if(next){
+    const target=document.getElementById(next);
+    if(target){history.pushState(null,'','#'+next);target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});return;}
+   }
+   if(Math.abs(scrollY-s.y)>1)window.scrollTo({top:s.y,behavior:'instant'});
+   s.trigger.focus({preventScroll:true});
+  }
+ }
+ flight.hidden=true;
+ for(const button of [back,picture,find('.clay-bottom')])button.addEventListener('click',()=>close());
+ view.addEventListener('cancel',event=>{event.preventDefault();close();});
+ find('.clay-down').addEventListener('click',event=>{event.preventDefault();reading.focus({preventScroll:true});reading.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});});
+ editorial.addEventListener('click',event=>{
+  const link=event.target.closest('a.next-exhibition[href^="#"]');
+  if(!link||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+  event.preventDefault();close(link.hash.slice(1));
+ });
+ ids.forEach(id=>{
+  const section=document.getElementById(id);
+  const win=section.querySelector('.room-window'),img=win.querySelector('img'), story=section.querySelector('.css-room-story .context-beat');
+  const crop=section.querySelector('.room-visual').dataset.crop.split(',').map(Number);
+  const s={section,win,img,story,crop,width:Number(img.getAttribute('width')),height:Number(img.getAttribute('height'))};
+  const make=(cls,label,body)=>{
+   const b=document.createElement('button');
+   b.type='button';b.className=cls;b.setAttribute('aria-haspopup','dialog');
+   if(label)b.setAttribute('aria-label',label);
+   if(body)b.innerHTML=body;
+   b.addEventListener('click',()=>open(s,b));
+   return b;
+  };
+  const title=words(section.querySelector('.room-title'));
+  win.append(make('clay-hit','See the full artwork: '+title));
+  section.querySelector('.room-line').append(make('clay-cue room-action','See the full artwork: '+title,'<span>See the full artwork</span><b aria-hidden="true">+</b>'));
+  section.classList.add('clay-enhanced');
+ });
+})();
+
+</script><dialog class="letter-preview-dialog" aria-label="The Square Tree"><iframe title="The Square Tree letter"></iframe></dialog><script>(() => {
+ const section=document.querySelector('#house-notes'),link=section.querySelector('.note-link'),mark=section.querySelector('.note-envelope-mark');
+ const dialog=document.querySelector('.letter-preview-dialog'),frame=dialog.querySelector('iframe');
+ const source=document.querySelector('#letter-preview-source'),motion=document.querySelector('#gallery-motion-switch');
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const preview=!!source;
+ if(typeof dialog.showModal!=='function') {
+  if(preview)link.addEventListener('click',()=>{document.open();document.write(source.textContent.replace('class="gallery-entry"',''));document.close();});
+  return;
+ }
+ let origin,quiet=false,started=false,loadTimeout;
+ const close=(target)=>{
+  if(!dialog.open)return;
+  clearTimeout(loadTimeout);dialog.close();dialog.classList.remove('is-lit');section.classList.remove('note-in-flight');
+  document.documentElement.classList.remove('letter-preview-active');
+  frame.removeAttribute('srcdoc');frame.removeAttribute('src');
+  if(target==='#square-tree')document.querySelector(target).scrollIntoView({block:'start',behavior:'instant'});
+  else link.focus({preventScroll:true});
+ };
+ link.addEventListener('click',event=>{
+  if(event.button!==0||event.altKey||event.shiftKey||event.ctrlKey||event.metaKey)return;
+  event.preventDefault(); if(dialog.open)return;
+  const r=mark.getBoundingClientRect(),b=link.getBoundingClientRect();
+  origin={left:r.left,top:r.top>=0&&r.bottom<=innerHeight?r.top:b.top,width:r.width,height:r.height};
+  quiet=media.matches||motion?.checked===false;started=false;
+  frame.setAttribute('tabindex','-1');
+  if(preview)frame.srcdoc=source.textContent;
+  else frame.src=new URL('./notes/the-square-tree/?gallery=1',location.href).href;
+  dialog.showModal();document.documentElement.classList.add('letter-preview-active');
+  if(!preview)loadTimeout=setTimeout(()=>{if(!started&&dialog.open){close('#house-notes');location.assign(link.href);}},4000);
+ });
+ const incoming=event=>event.source===frame.contentWindow&&dialog.open&&event.origin===location.origin;
+ addEventListener('message',event=>{
+  if(!incoming(event))return;
+  if(event.data?.endeLetterReady&&!started){
+   started=true;clearTimeout(loadTimeout);
+   dialog.classList.add('is-lit');
+   frame.contentWindow.postMessage({endeLetterStart:true,origin,quiet},location.origin);
+  } else if(event.data?.endeLetterArriving){
+   section.classList.add('note-in-flight');
+  } else if(['#house-notes','#square-tree'].includes(event.data?.endeLetterReturn))close(event.data.endeLetterReturn);
+ });
+ dialog.addEventListener('cancel',event=>{event.preventDefault();close('#house-notes');});
 })();
 </script></body></html>

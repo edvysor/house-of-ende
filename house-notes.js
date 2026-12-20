@@ -11,6 +11,8 @@
       cta.hidden = true;
       fallback.hidden = false;
     }
+    const button = embed.querySelector('.ml-form-embedSubmit button[type=submit]');
+    if (button && button.textContent.trim() === 'Send me the next note') button.textContent='Send me future letters';
     const result = embed.querySelector('.ml-form-successContent');
     if (result && !result.dataset.endeCopy) {
       result.dataset.endeCopy = 'true';

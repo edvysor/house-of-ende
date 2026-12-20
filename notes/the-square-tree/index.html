@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>if(window.parent!==window&&new URLSearchParams(location.search).get('gallery')==='1')document.documentElement.classList.add('gallery-entry');</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://houseofende.com/notes/the-square-tree/">
 <link rel="icon" href="../../favicon.ico"><meta name="theme-color" content="#1b171c">
-<title>House of ENDE · A Note from the House / 01</title>
+<title>The Square Tree · House of ENDE</title>
 <style>
 :root{color-scheme:dark;--ink:#211b1e;--paper:#f4ebdd;--edge:#b9a48b;--wall:#1b171c;--letter:#291e24;--quiet:#d2c0b4}
 *{box-sizing:border-box}
@@ -42,14 +42,46 @@ figure{margin:0 auto 27px;text-align:center}figure img{display:block;width:min(1
 .letter a{color:#473247;font:600 12px/1.4 Arial,sans-serif;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .sign{padding:0;margin-top:26px}.sign img{display:block;width:142px;max-width:54%;height:auto;aspect-ratio:auto}.sign span{margin-top:6px}.river-return{display:inline-block;margin-top:2px}</style>
-</head>
+<link rel="stylesheet" href="../../house-notes.css">
+<style>.letter-invitation{max-width:620px;margin:35px auto 0;padding:26px clamp(18px,5vw,40px);text-align:left;border-block:1px solid #bda59355;color:#ecdccc;--note-rule:#a98f7d;--note-ink:#251b1b}
+.letter-invitation p{font:400 14px/1.55 Arial,sans-serif;margin:0 0 14px}
+.letter-invitation h2{font:400 clamp(26px,5vw,35px)/1.1 Georgia,serif;margin:0 0 7px;letter-spacing:-.025em}
+.letter-invitation .note-quiet{font:400 12px/1.45 Arial,sans-serif;color:#cebcb0;margin:10px 0 0}
+.letter-invitation .note-fallback{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:13px}
+.letter-invitation .note-preview-form{display:grid;gap:8px}
+.letter-invitation .note-preview-form input,.letter-invitation .note-preview-form button{width:100%;min-height:44px;border:1px solid #a98f7d;border-radius:2px;padding:8px 11px;font-size:14px;opacity:1}
+.letter-invitation .note-preview-form input{background:#fcf4e8;color:#211b1e}
+.letter-invitation .note-preview-form button{background:#4a3540;color:#f4ebdd}
+#house-notes .ml-form-successContent :is(h4,p){color:#ecdccc!important}
+.letter-invitation [hidden]{display:none!important}
+.letter .house-signoff{margin-top:28px;padding-bottom:1px}
+.letter .house-signoff span{display:block}
+#letter[hidden]~.letter-invitation{display:none}</style><style>html.gallery-entry,html.gallery-entry body{background:transparent}
+.gallery-entry body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 80% at 50% 34%,#352935,#211b24 65%,#1b171c 100%);opacity:0;transition:opacity 610ms cubic-bezier(.32,.08,.18,1)}
+.gallery-entry.has-arrived body::before{opacity:1}
+.gallery-entry:not(.has-arrived)>body{visibility:hidden}
+.gallery-entry header,.gallery-entry :is(.eyebrow,.headline,.subtitle,.controls){opacity:0;transition:opacity 380ms ease 170ms}
+.gallery-entry.has-arrived header,.gallery-entry.has-arrived :is(.eyebrow,.headline,.subtitle){opacity:1}
+.gallery-entry .stage{margin-top:38px;width:min(100%,390px)}
+.gallery-entry .envelope{transform-origin:0 0}
+.gallery-entry .envelope[aria-disabled=true]{cursor:default}
+.gallery-entry .controls:focus-within{opacity:1;transition:none}
+.gallery-entry #cover.is-folding{pointer-events:none}
+.letter-bridge{position:fixed;z-index:15;top:0;left:0;transform-origin:0 0;background:#f4ebdd;border:1px solid #cfb593;box-shadow:0 23px 50px #110d1480;pointer-events:none}
+.gallery-entry .letter.paper-measure{visibility:hidden}
+.letter-content{opacity:1}
+.gallery-entry .letter .letter-content{animation:inkIn 330ms ease both}
+@keyframes inkIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.letter figure img{aspect-ratio:auto;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.gallery-entry body::before,.gallery-entry header{transition:none}}
+</style><noscript><style>#cover{display:none}#letter[hidden],#letter[hidden]~.letter-invitation{display:block!important}</style></noscript></head>
 <body>
 <header><span class="wordmark">House of ENDE</span><a class="proof" href="../../">Back to the House</a></header>
 <main>
 <section id="cover" aria-labelledby="coverTitle">
-<p class="eyebrow">Correspondence / 01</p>
+<p class="eyebrow">A letter from Indianapolis</p>
 <h1 class="headline" id="coverTitle">A Note from the House</h1>
-<p class="subtitle">Indianapolis, Indiana</p>
+<p class="subtitle">The Square Tree</p>
 <div class="stage">
 <button type="button" id="open" class="envelope" aria-label="Open the invitation" aria-controls="letter" aria-expanded="false">
 <span class="insert"></span><span class="crease"></span><span class="flap"></span>
@@ -60,33 +92,89 @@ figure{margin:0 auto 27px;text-align:center}figure img{display:block;width:min(1
 <div class="controls"><p class="hint" aria-hidden="true">Open the invitation</p><button class="skip" id="skip" type="button">Read without motion</button></div>
 </section>
 <article class="letter" id="letter" tabindex="-1" aria-labelledby="letterTitle" hidden>
-<div class="label">A Note from the House / 01</div><h2 id="letterTitle">The Square Tree</h2>
+<div class="letter-content"><div class="label">A Note from the House</div><h2 id="letterTitle">The Square Tree</h2>
 <figure><img alt="The Square Tree and its full reflection in the White River" src="../../art/square-tree.webp" width="1152" height="2048"><figcaption>White River · Indianapolis</figcaption></figure>
-<p>I’m the fifth generation of my family in Indianapolis. There are things I know about this city because I have lived here, and things I am only now learning to see.</p><p>Indianapolis has a rhythm of its own: Indiana limestone against glass, art worth lingering over, and music worth staying out for. For all of that, it still feels like a small town to me. I can take the same road I’ve taken for years and still find a reason to look up.</p><p>On 38th Street, the art museum and its gardens are to the north. To the south, there is the White River. Most days, the tree looks as though it has rooted itself in the water. When the river recedes, you can see the small patch of earth that’s been holding it all along.</p><p>People go a long way to find that kind of quiet. I catch it in a glance on a road I drive in the course of an ordinary day. The city has not gone quiet. It’s still moving around me. And for a moment, I can see something of its grandeur that has nothing to do with how tall it has built.</p><p>I wanted you to see the Square Tree before I told you what it meant. It’s the first thing you encounter at House of ENDE because it’s how I came to this work: by looking again at the place I thought I knew.</p><a class="river-return" href="../../#square-tree">See the river again ↗</a><div class="sign"><img class="signature" src="./signature.webp" alt="David" width="142" height="62"><span class="label">House of ENDE</span></div>
-</article>
+<p>House of ENDE began with a family five generations deep in Indianapolis. You can inherit a place and still spend a lifetime learning how to see it.</p><p>Indianapolis has a rhythm of its own: Indiana limestone against glass, art worth lingering over, and music worth staying out for. It can still feel like a small town. You can take the same road for years and still find a reason to look up.</p><p>On 38th Street, the art museum and its gardens are to the north. To the south, there is the White River. Most days, the tree looks as though it has rooted itself in the water. When the river recedes, you can see the small patch of earth that’s been holding it all along.</p><p>People go a long way to find that kind of quiet. On 38th Street, it can catch you in the middle of an ordinary day. The city hasn’t gone quiet. It’s still moving around you. And for a moment, you see something of its grandeur that has nothing to do with how tall it has built.</p><p>We wanted you to see the Square Tree before we told you what it meant. It’s the first thing you encounter at House of ENDE because looking again at a place we thought we knew is where this work began.</p><a class="river-return" href="../../#square-tree">See the river again ↗</a><div class="sign house-signoff"><img class="signature" src="./signature.webp" alt="" width="142" height="62"><span class="label">House of ENDE</span></div>
+</div></article>
+<aside class="letter-invitation" id="house-notes" aria-labelledby="future-title">
+ <h2 id="future-title">Future letters from the House</h2>
+ <p>Leave your email if you’d like to hear about new work, artist rooms, and viewings.</p>
+      <div class="note-widget ml-embedded" data-form="x60pFy"></div>
+      <a class="note-fallback note-open-host" target="_top" href="https://preview.mailerlite.io/forms/2877885/207295425350206902/share">Send me future letters&nbsp;<span aria-hidden="true">↗</span></a>
+      <a class="note-fallback note-trouble" target="_top" hidden href="https://preview.mailerlite.io/forms/2877885/207295425350206902/share">Trouble with the form? Open it separately&nbsp;<span aria-hidden="true">↗</span></a>
+      <p class="note-quiet" id="house-notes-privacy">Your email is used for House Notes. MailerLite handles delivery. Confirm by email and unsubscribe anytime.</p>
+</aside>
 <button type="button" class="replay" id="replay" hidden>Fold the invitation</button>
 </main>
-<script>
-const cover=document.querySelector('#cover'),open=document.querySelector('#open'),letter=document.querySelector('#letter'), replay=document.querySelector('#replay'), skip=document.querySelector('#skip');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let pending=false,timer;
-function show(animate){
- if(!letter.hidden)return;
- clearTimeout(timer);pending=false;open.setAttribute('aria-expanded','true');cover.hidden=true;
- letter.hidden=false;letter.classList.toggle('unfold',animate);replay.hidden=false;
- letter.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});
-}
-open.addEventListener('click',()=>{
- if(reduce.matches){show(false);return}if(pending)return;pending=true;
- cover.classList.add('opened');open.setAttribute('aria-label','Opening invitation');
- timer=setTimeout(()=>show(true),745);
-});
-skip.addEventListener('click',()=>show(false));
-reduce.addEventListener?.('change',()=>{if(pending&&reduce.matches)show(false)});
-replay.addEventListener('click',()=>{
- letter.hidden=true;letter.classList.remove('unfold');replay.hidden=true;
- cover.classList.remove('opened');cover.hidden=false;open.setAttribute('aria-label','Open the invitation');open.setAttribute('aria-expanded','false');open.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});
-});
+<script>(() => {
+ const cover=document.querySelector('#cover'), open=document.querySelector('#open'), letter=document.querySelector('#letter'), replay=document.querySelector('#replay'), skip=document.querySelector('#skip');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const gallery=document.documentElement.classList.contains('gallery-entry');
+ let pending=false,began=false,stopped=false;
+ const timing='cubic-bezier(.32,.08,.18,1)';
+ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const play=(el,frames,options)=>el.animate(frames,options).finished.catch(()=>{});
+ function show(){
+  if(!letter.hidden&&!letter.classList.contains('paper-measure'))return;
+  stopped=true;pending=false;cover.hidden=true;
+  open.setAttribute('aria-expanded','true');
+  letter.hidden=false;letter.classList.remove('paper-measure');
+  replay.hidden=gallery;
+  letter.focus({preventScroll:true});
+ }
+ async function unfold(fromGallery){
+  if(pending||stopped)return;
+  if(reduce.matches||!open.animate){show();return}
+  pending=true;
+  open.setAttribute('aria-disabled','true');
+  cover.classList.add('opened');
+  await pause(596);
+  if(stopped)return;
+  if(!fromGallery){letter.classList.add('unfold');show();return}
+  const a=open.querySelector('.insert').getBoundingClientRect();
+  const shell=document.createElement('div');shell.className='letter-bridge';shell.setAttribute('aria-hidden','true');
+  Object.assign(shell.style,{width:a.width+'px',height:a.height+'px',transform:`translate(${a.left}px,${a.top}px)`});
+  document.body.append(shell);
+  letter.classList.add('paper-measure');
+  cover.classList.add('is-folding');cover.hidden=true;letter.hidden=false;
+  const b=letter.getBoundingClientRect(),h=Math.min(b.height,innerHeight-b.top+24);
+  await play(shell,[{transform:`translate(${a.left}px,${a.top}px)`,width:a.width+'px',height:a.height+'px'},{transform:`translate(${b.left}px,${b.top}px)`,width:b.width+'px',height:h+'px'}],{duration:530,easing:timing,fill:'forwards'});
+  shell.remove();if(!stopped)show();
+ }
+ open.addEventListener('click',()=>{if(!gallery)unfold(false)});
+ skip.addEventListener('click',show);
+ reduce.addEventListener?.('change',()=>{if(reduce.matches&&pending){document.querySelector('.letter-bridge')?.remove();show();}});
+ replay.addEventListener('click',()=>{
+  stopped=false;letter.hidden=true;letter.classList.remove('unfold');replay.hidden=true;
+  cover.classList.remove('opened');cover.hidden=false;open.removeAttribute('aria-disabled');open.setAttribute('aria-expanded','false');open.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'});
+ });
+ if(!gallery){
+  if(new URLSearchParams(location.search).get('read')==='1')show();
+  return;
+ }
+ const arrive=async({origin,quiet})=>{
+  if(began)return;began=true;
+  document.documentElement.classList.add('has-arrived');
+  parent.postMessage({endeLetterArriving:true},location.origin);
+  if(quiet||reduce.matches||!open.animate){show();return}
+  const end=open.getBoundingClientRect();
+  const flight=play(open,[{transform:`translate(${origin.left-end.left}px,${origin.top-end.top}px) scale(${origin.width/end.width},${origin.height/end.height})`},{transform:'none'}],{duration:620,easing:timing});
+  await flight;
+  if(!stopped)unfold(true);
+ };
+ window.addEventListener('message',event=>{
+  if(event.source===parent&&event.origin===location.origin&&event.data?.endeLetterStart)arrive(event.data);
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();parent.postMessage({endeLetterReturn:'#house-notes'},location.origin);}
+ });
+ document.addEventListener('click',event=>{
+  const a=event.target.closest('a.proof,a.river-return');
+  if(!a)return;event.preventDefault();parent.postMessage({endeLetterReturn:a.classList.contains('river-return')?'#square-tree':'#house-notes'},location.origin);
+ });
+ parent.postMessage({endeLetterReady:true},location.origin);
+})();
 </script>
+<script src="../../house-notes.js" defer></script>
 </body>
 </html>

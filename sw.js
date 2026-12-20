@@ -1,7 +1,7 @@
 const base=new URL(self.registration.scope);
 const entry=new URL('./index.html',base).href;
 const prefix='house-of-ende:'+base.pathname+':';
-const name=prefix+'house-notes-01';
+const name=prefix+'house-notes-envelope-02';
 const assets=['./index.html','./house-notes.css','./house-notes.js','./notes/the-square-tree/','./notes/the-square-tree/index.html','./notes/the-square-tree/signature.webp','./art/square-tree.webp','./art/dust-bowl.png','./art/indiana-avenue.png','./art/brothers-ferguson.png','./art/orchid.webp','./art/flower-girl.png','./art/au-naturel.png','./art/oracle.png','./manifest.webmanifest','./favicon.ico','./icons/house-e-v4-192.png','./icons/house-e-v4-512.png','./icons/house-e-v4-maskable-512.png','./icons/house-e-v4-apple-touch.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(name);
@@ -16,10 +16,12 @@ self.addEventListener('fetch',event=>{
  const request=event.request,u=new URL(request.url);
  if(request.method!=='GET'||u.origin!==base.origin)return;
  const isEntry=request.mode==='navigate'&&(u.pathname===base.pathname||u.pathname===new URL(entry).pathname);
- if(!isEntry&&!assets.includes(u.href))return;
+ const note=new URL('./notes/the-square-tree/',base);
+ const isLetter=request.mode==='navigate'&&(u.pathname===note.pathname||u.pathname===new URL('index.html',note).pathname);
+ if(!isEntry&&!isLetter&&!assets.includes(u.href))return;
  event.respondWith((async()=>{
   const cache=await caches.open(name);
-  try{return await fetch(request);}
-  catch(err){const saved=await cache.match(isEntry?entry:request);if(saved)return saved;throw err;}
+  try{const response=await fetch(request);if(response.ok||!isLetter||response.status<500)return response;throw Error('Letter temporarily unavailable');}
+  catch(err){const saved=await cache.match(isEntry?entry:isLetter?note.href:request);if(saved)return saved;throw err;}
  })());
 });
