@@ -713,7 +713,7 @@ html.clay-view-active{overflow:hidden;scrollbar-gutter:stable}
 #house-notes h2{margin-top:15px}
 #house-notes .reading-intro>p{max-width:34ch}
 #house-notes .reading-edition{display:block;margin-top:23px;font:600 10px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#655348}
-#house-notes .note-link{font-family:Georgia,serif;font-size:17px;font-weight:400}
+#house-notes .note-link:not(.ende-correspondence-inner){font-family:Georgia,serif;font-size:17px;font-weight:400}
 #house-notes .reading-correspondence{border-left:1px solid var(--note-rule);padding-left:clamp(18px,4vw,45px)}
 #house-notes .reading-correspondence h3{font:400 clamp(22px,3vw,29px)/1.1 Georgia,serif;margin:12px 0;color:inherit}
 #house-notes .reading-correspondence>p:not(.note-quiet){max-width:34ch}
@@ -735,8 +735,8 @@ html.clay-view-active{overflow:hidden;scrollbar-gutter:stable}
 #house-notes .reading-intro{max-width:580px;margin:auto}
 #house-notes .reading-locator{justify-content:center}
 #house-notes .reading-intro>p{max-width:33ch;margin:0 auto 14px}
-#house-notes .note-link{font:500 13px/1.4 Arial,sans-serif;letter-spacing:.06em;gap:15px;border-bottom:1px solid #92765d;text-decoration:none}
-#house-notes .note-link:hover{text-decoration:underline}
+#house-notes .note-link:not(.ende-correspondence-inner){font:500 13px/1.4 Arial,sans-serif;letter-spacing:.06em;gap:15px;border-bottom:1px solid #92765d;text-decoration:none}
+#house-notes .note-link:not(.ende-correspondence-inner):hover{text-decoration:underline}
 .letter-preview-dialog{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#1b171c}
 .letter-preview-dialog iframe{width:100%;height:100%;border:0;display:block}
 html.letter-preview-active{overflow:hidden}
@@ -757,11 +757,44 @@ html.letter-preview-active{overflow:hidden}
 .letter-preview-dialog.is-lit::backdrop{background:#181519bd}
 #house-notes.note-in-flight .note-envelope-mark{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.letter-preview-dialog::backdrop{transition:none}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><a class="mark" href="#main" aria-label="House of ENDE home">HOUSE OF ENDE</a><button class="menu" aria-expanded="false" aria-controls="menu-panel">Menu <i aria-hidden="true"></i></button></header><div class="overlay" id="menu-panel" hidden><span class="micro">Explore the House</span><nav aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav><button type="button" id="ende-install">Add to your device</button></div><main id="main"><noscript><style>.menu{display:none}.progress{display:none}</style><nav class="noscript-nav" aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav></noscript><div class="ende-sunrise-scene"><div class="ende-sunrise-veil" aria-hidden="true"></div><section class="ende-splash" id="entrance" aria-labelledby="ende-wordmark">
+</style><style>/* Keep the opening cinematic; bring navigation forward as visitors reach the tree. */
+.mast .ende-nav-actions{justify-self:end;display:flex;align-items:center;gap:clamp(6px,1.6vw,24px)}
+.mast .ende-home,.mast .menu{display:inline-flex;min-height:44px;align-items:center;color:var(--ink);font:600 13px/1 Arial,sans-serif;letter-spacing:.025em;text-transform:none}
+.mast .ende-home{padding-inline:10px}
+.mast .menu{gap:7px;padding-inline:8px}
+.mast .menu i{width:15px}
+.mast .ende-home:hover,.mast .menu:hover,.cb-mast .ende-home:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.mast .mast-spacer{display:none}.mast .mark{justify-self:start;font-size:10px;letter-spacing:.13em}.mast .ende-nav-actions{gap:1px}}
+.ende-splash .ende-arrival-cue .ende-enter,html.ende-dawn .ende-splash .ende-arrival-cue .ende-enter{
+ min-height:48px;padding:0 20px;display:inline-flex;align-items:center;gap:14px;
+ border:1px solid #f2ece0ad;border-radius:3px;background:#f2ece0;color:#201b1a;
+ font:600 15px/1.2 Arial,sans-serif;letter-spacing:.025em;text-transform:none
+}
+.ende-splash .ende-arrival-cue .ende-enter:hover{background:#fff9eb}
+.ende-arrival-cue .ende-scroll-hint{color:#ded2c6;line-height:1.4;font-size:13px}
+.ende-scroll-hint .touch-hint{display:none}
+@media(pointer:coarse),(max-width:680px){.ende-scroll-hint .touch-hint{display:inline}.ende-scroll-hint .desktop-hint{display:none}}
+@media(max-height:500px){.ende-arrival-cue .ende-scroll-hint{font-size:12px}}
+.cb-mast .cb-nav-actions{display:flex;gap:10px;align-items:center;justify-self:end}
+.cb-mast .cb-nav-actions :is(.ende-home,.cb-motion),.cb-mast .cb-exit{display:inline-flex;gap:5px;align-items:center;min-height:44px;white-space:nowrap}
+.cb-mast .cb-nav-actions .ende-home{padding-inline:8px}
+.cb-room.cb-current .cb-mast{position:sticky;top:0;z-index:4;background:#211923}
+@media(max-width:680px){
+ .cb-mast .cb-nav-actions{grid-row:2;grid-column:2}.cb-mast .cb-house-mark{padding-top:9px}.cb-mast{row-gap:1px}
+}
+#house-notes a.ende-correspondence-inner{cursor:pointer;color:inherit;transition:background-color .2s,box-shadow .2s}
+#house-notes a.ende-correspondence-inner:hover{box-shadow:0 9px 24px #4d3a3126}
+#house-notes a.ende-correspondence-inner:focus-visible{outline:2px solid #64496a!important;outline-offset:5px}
+#house-notes .note-card-action{display:inline-flex;align-items:center;min-height:44px;gap:12px;border-bottom:1px solid #92765d;font:600 14px/1.3 Arial,sans-serif;letter-spacing:.025em}
+#house-notes a.ende-correspondence-inner:hover .note-card-action{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){html.ende-dawn .mast{position:fixed;inset:0 0 auto;margin-block-end:0}}
+@supports(overflow:clip){body{overflow-x:clip}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><a class="mark" href="#main" aria-label="House of ENDE home">HOUSE OF ENDE</a><nav class="ende-nav-actions" aria-label="Gallery navigation"><a class="ende-home" href="#main" data-ende-home>Home</a><button class="menu" aria-expanded="false" aria-controls="menu-panel">Menu <i aria-hidden="true"></i></button></nav></header><div class="overlay" id="menu-panel" hidden><span class="micro">Explore the House</span><nav aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav><button type="button" id="ende-install">Add to your device</button></div><main id="main"><noscript><style>.menu{display:none}.progress{display:none}</style><nav class="noscript-nav" aria-label="Main navigation"><a href="#main">The House</a><a href="#artwork-detail">001 / The Dust Bowl</a><a href="#avenue-detail">002 / Indiana Avenue</a><a href="#ferguson-detail">003 / The Brothers Ferguson</a><a href="#chris-bell" data-cb-enter class="cb-nav-link">Artist Rooms / Chris Bell</a><a href="#house-notes">House Notes</a></nav></noscript><div class="ende-sunrise-scene"><div class="ende-sunrise-veil" aria-hidden="true"></div><section class="ende-splash" id="entrance" aria-labelledby="ende-wordmark">
  <h1 id="ende-wordmark" aria-label="HOUSE OF ENDE"><span class="ende-house-of" aria-hidden="true"><span><span class="ende-glyph">H</span><span class="ende-glyph">O</span><span class="ende-glyph">U</span><span class="ende-glyph">S</span><span class="ende-glyph">E</span></span> <span><span class="ende-glyph">O</span><span class="ende-glyph">F</span></span></span> <span class="ende-last" aria-hidden="true"><span class="ende-glyph">E</span><span class="ende-glyph">N</span><span class="ende-glyph">D</span><span class="ende-glyph">E</span></span></h1>
  <div class="ende-arrival-cue">
   <p>An independent creative house rooted in Indianapolis.</p>
   <a class="ende-enter" href="#square-tree">Enter the gallery <span aria-hidden="true">↓</span></a>
+  <p class="ende-scroll-hint"><span class="touch-hint">Or swipe up to explore.</span><span class="desktop-hint">Or scroll down to explore.</span></p>
  </div>
 </section><section class="opening still-opening" id="square-tree" aria-label="House of ENDE opening still"><figure class="still-frame"><img src="./art/square-tree.webp" width="1152" height="2048" alt="An autumn tree shaped into a square ENDE emblem on a tiny island, with its complete reflection in still water beneath a pale sky." fetchpriority="high" decoding="sync"></figure></section></div>
 <div class="ende-reflection-pause"><a href="#artwork-detail" class="ende-begin">Begin with the Dust Bowl <span aria-hidden="true">→</span></a></div>
@@ -906,14 +939,14 @@ html.letter-preview-active{overflow:hidden}
 </div>
 </section>
 <section class="ende-correspondence" id="house-notes" aria-labelledby="house-notes-title" tabindex="-1">
- <div class="ende-correspondence-inner"><div class="reading-intro">
+ <a class="ende-correspondence-inner note-link" href="./notes/the-square-tree/" aria-label="Read the letter: The Square Tree"><div class="reading-intro">
   <span class="note-envelope-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M6 5h21l-3 4H11v5h13l-3 4H11v5h16v4H6z"/></svg></span><span class="reading-locator">A Note from the House</span>
   <h2 id="house-notes-title">The Square Tree</h2>
   <p>On finding quiet in the middle of Indianapolis.</p>
-  <a class="note-link" href="./notes/the-square-tree/">Read the letter <span aria-hidden="true">→</span></a>
- </div></div>
+  <span class="note-card-action">Read the letter <span aria-hidden="true">→</span></span>
+ </div></a>
 </section><footer class="gallery-end micro">House of ENDE · Indianapolis, Indiana</footer></main><main id="chris-bell" class="cb-room" data-artist-room data-work-prefix="chris-work-" aria-labelledby="cb-title">
-<header class="cb-mast"><a class="cb-exit" href="#artist-rooms" data-cb-exit><span aria-hidden="true">←</span> Back to gallery</a><span class="cb-house-mark">HOUSE OF ENDE</span><button type="button" class="cb-motion" id="cb-motion" aria-pressed="false">Less motion</button></header>
+<header class="cb-mast"><a class="cb-exit" href="#artist-rooms" data-cb-exit><span aria-hidden="true">←</span> Back to gallery</a><span class="cb-house-mark">HOUSE OF ENDE</span><nav class="cb-nav-actions" aria-label="Artist room navigation"><a class="ende-home" href="#main" data-ende-home>Home</a><button type="button" class="cb-motion" id="cb-motion" aria-pressed="false">Less motion</button></nav></header>
 <section class="cb-intro"><div class="cb-intro-text"><span class="cb-kicker">Artist Rooms / 01</span><h1 id="cb-title" tabindex="-1">C. Me</h1><p class="cb-presented">Chris Bell × House of ENDE</p><a href="#chris-work-1" class="cb-entry">Explore the works <span aria-hidden="true">↓</span></a></div><figure class="cb-lead"><div class="cb-entry-crop"><img src="./art/orchid.webp" width="1080" height="650" alt="Close-up of a violet orchid in Flower Girl"></div><figcaption>Orchid close-up / Flower Girl</figcaption></figure></section>
 <section class="cb-works" aria-label="Three works by Chris Bell"><p class="cb-kicker cb-section-label">Selected works <span>01–03</span></p><article class="gallery-room cb-work" id="chris-work-1">
 <input class="camera-switch" type="checkbox" id="cb-camera-1" aria-label="Show full artwork and notes: Flower Girl" aria-controls="cb-reading-1">
@@ -985,7 +1018,7 @@ html.letter-preview-active{overflow:hidden}
 <label for="cb-camera-3" class="story-back" aria-hidden="true">Back to detail</label>
 </div></div>
 </article></section>
-<footer class="cb-end"><a href="#house-notes" data-cb-note>Leave with a note from the House <span aria-hidden="true">↗</span></a><a href="#artist-rooms" data-cb-exit>Back to the House Gallery <span aria-hidden="true">↗</span></a></footer></main><script>
+<footer class="cb-end"><a href="#house-notes" data-cb-note>Leave with a note from the House <span aria-hidden="true">↗</span></a><a href="#artist-rooms" data-cb-exit>Back to gallery <span aria-hidden="true">↗</span></a></footer></main><script>
 (function(){
   const menuBtn=document.querySelector('.menu');
   const overlay=document.getElementById('menu-panel');
@@ -1103,7 +1136,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
   scene.style.setProperty('--intro-ink',ink.toFixed(4));
   wordmark.style.setProperty('--mark-opacity',(1-ease(clamp((traveled/h-.58)/.40))).toFixed(4));
   scene.classList.toggle('intro-out',ink<.02);
-  const show=clamp((h*.88-pause.getBoundingClientRect().bottom)/Math.min(72,h*.12));
+  const show=clamp((traveled-h*.78)/Math.min(72,h*.12));
   mast.style.setProperty('--mast-day',reduced.matches?'1':show.toFixed(3));
   mast.classList.toggle('ende-mast-hidden',show<.06);
  }
@@ -1116,7 +1149,21 @@ for(const room of document.querySelectorAll('.gallery-room')){
   event.preventDefault();
   tree.setAttribute('tabindex','-1');
   tree.focus({preventScroll:true});
-  tree.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+  const offset=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+  const to=tree.getBoundingClientRect().top+window.scrollY-offset;
+  if(reduced.matches||document.querySelector('#gallery-motion-switch')?.checked===false){window.scrollTo({top:to,behavior:'instant'});}
+  else {
+   const from=window.scrollY;let start,frame;
+   const stop=()=>{cancelAnimationFrame(frame);for(const type of ['wheel','touchstart','keydown','ende:home'])removeEventListener(type,stop);};
+   for(const type of ['wheel','touchstart','keydown','ende:home'])addEventListener(type,stop,{passive:true});
+   const step=now=>{
+    start??=now;
+    const t=Math.min(1,(now-start)/780);
+    window.scrollTo({top:from+(to-from)*ease(t),behavior:'instant'});
+    if(t<1)frame=requestAnimationFrame(step);else stop();
+   };
+   frame=requestAnimationFrame(step);
+  }
   queue();
  });
  render();
@@ -1371,6 +1418,24 @@ for(const room of document.querySelectorAll('.gallery-room')){
    else{goToDoor();door?.focus({preventScroll:true});}
   },back);
  }));
+ function goHome(){
+  if(portal)return;
+  const menu=document.querySelector('.mast .menu');
+  if(menu?.getAttribute('aria-expanded')==='true')menu.click();
+  returnPosition=null;
+  if(location.hash!=='#main')history.pushState(null,'','#main');
+  sync();
+  const entrance=document.querySelector('#entrance');
+  entrance.setAttribute('tabindex','-1');
+  entrance.focus({preventScroll:true});
+  move(0);
+  requestAnimationFrame(()=>move(0));
+ }
+ document.querySelectorAll('[data-ende-home]').forEach(a=>a.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();goHome();
+ }));
+ addEventListener('ende:home',goHome);
  document.querySelector('[data-cb-note]').addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||portal)return;
   event.preventDefault();
@@ -1613,7 +1678,8 @@ for(const room of document.querySelectorAll('.gallery-room')){
   clearTimeout(loadTimeout);dialog.close();dialog.classList.remove('is-lit');section.classList.remove('note-in-flight');
   document.documentElement.classList.remove('letter-preview-active');
   frame.removeAttribute('srcdoc');frame.removeAttribute('src');
-  if(target==='#square-tree')document.querySelector(target).scrollIntoView({block:'start',behavior:'instant'});
+  if(target==='#main')dispatchEvent(new Event('ende:home'));
+  else if(target==='#square-tree')document.querySelector(target).scrollIntoView({block:'start',behavior:'instant'});
   else link.focus({preventScroll:true});
  };
  link.addEventListener('click',event=>{
@@ -1637,7 +1703,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
    frame.contentWindow.postMessage({endeLetterStart:true,origin,quiet},location.origin);
   } else if(event.data?.endeLetterArriving){
    section.classList.add('note-in-flight');
-  } else if(['#house-notes','#square-tree'].includes(event.data?.endeLetterReturn))close(event.data.endeLetterReturn);
+  } else if(['#house-notes','#square-tree','#main'].includes(event.data?.endeLetterReturn))close(event.data.endeLetterReturn);
  });
  dialog.addEventListener('cancel',event=>{event.preventDefault();close('#house-notes');});
 })();

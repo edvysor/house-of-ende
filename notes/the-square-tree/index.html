@@ -74,9 +74,14 @@ figure{margin:0 auto 27px;text-align:center}figure img{display:block;width:min(1
 @keyframes inkIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .letter figure img{aspect-ratio:auto;object-fit:contain}
 @media(prefers-reduced-motion:reduce){.gallery-entry body::before,.gallery-entry header{transition:none}}
-</style><noscript><style>#cover{display:none}#letter[hidden],#letter[hidden]~.letter-invitation{display:block!important}</style></noscript></head>
+</style><noscript><style>#cover{display:none}#letter[hidden],#letter[hidden]~.letter-invitation{display:block!important}</style></noscript><style>header.note-mast{position:sticky;top:0;z-index:20;background:#1f1920;padding-block:4px}
+.note-mast nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,3vw,28px)}
+.note-mast nav a{min-height:44px;display:inline-flex;align-items:center;gap:5px;color:#f4ebdd;font:500 13px/1.2 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.note-mast .note-home{padding-inline:4px}
+@media(max-width:360px){.note-mast .wordmark{font-size:9px;letter-spacing:.13em}.note-mast nav a{font-size:12px}.note-mast{gap:6px;padding-inline:13px}}
+</style></head>
 <body>
-<header><span class="wordmark">House of ENDE</span><a class="proof" href="../../">Back to the House</a></header>
+<header class="note-mast"><span class="wordmark">House of ENDE</span><nav aria-label="Letter navigation"><a class="proof" href="../../#house-notes"><span aria-hidden="true">←</span> Back to gallery</a><a class="note-home" href="../../#main">Home</a></nav></header>
 <main>
 <section id="cover" aria-labelledby="coverTitle">
 <p class="eyebrow">A letter from Indianapolis</p>
@@ -169,8 +174,8 @@ figure{margin:0 auto 27px;text-align:center}figure img{display:block;width:min(1
   if(event.key==='Escape'){event.preventDefault();parent.postMessage({endeLetterReturn:'#house-notes'},location.origin);}
  });
  document.addEventListener('click',event=>{
-  const a=event.target.closest('a.proof,a.river-return');
-  if(!a)return;event.preventDefault();parent.postMessage({endeLetterReturn:a.classList.contains('river-return')?'#square-tree':'#house-notes'},location.origin);
+  const a=event.target.closest('a.proof,a.river-return,a.note-home');
+  if(!a)return;event.preventDefault();parent.postMessage({endeLetterReturn:a.classList.contains('note-home')?'#main':a.classList.contains('river-return')?'#square-tree':'#house-notes'},location.origin);
  });
  parent.postMessage({endeLetterReady:true},location.origin);
 })();
