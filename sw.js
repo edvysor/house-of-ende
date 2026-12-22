@@ -1,8 +1,8 @@
 const base=new URL(self.registration.scope);
 const entry=new URL('./index.html',base).href;
 const prefix='house-of-ende:'+base.pathname+':';
-const name=prefix+'house-notes-navigation-03';
-const assets=['./index.html','./house-notes.css','./house-notes.js','./notes/the-square-tree/','./notes/the-square-tree/index.html','./notes/the-square-tree/signature.webp','./art/square-tree.webp','./art/dust-bowl.png','./art/indiana-avenue.png','./art/brothers-ferguson.png','./art/orchid.webp','./art/flower-girl.png','./art/au-naturel.png','./art/oracle.png','./manifest.webmanifest','./favicon.ico','./icons/house-e-v4-192.png','./icons/house-e-v4-512.png','./icons/house-e-v4-maskable-512.png','./icons/house-e-v4-apple-touch.png'].map(p=>new URL(p,base).href);
+const name=prefix+'house-gallery-streetcar-04';
+const assets=['./index.html','./house-notes.css','./house-notes.js','./notes/the-square-tree/','./notes/the-square-tree/index.html','./notes/the-square-tree/signature.webp','./art/square-tree.webp','./art/dust-bowl.png','./art/indiana-avenue-streetcar.png','./art/brothers-ferguson.png','./art/orchid.webp','./art/flower-girl.png','./art/au-naturel.png','./art/oracle.png','./manifest.webmanifest','./favicon.ico','./icons/house-e-v4-192.png','./icons/house-e-v4-512.png','./icons/house-e-v4-maskable-512.png','./icons/house-e-v4-apple-touch.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(name);
  await cache.addAll(assets);
