@@ -740,8 +740,9 @@ html.clay-view-active{overflow:hidden;scrollbar-gutter:stable}
 .letter-preview-dialog{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#1b171c}
 .letter-preview-dialog iframe{width:100%;height:100%;border:0;display:block}
 html.letter-preview-active{overflow:hidden}
-/* A traveling artwork owns the pixels until it reaches the original mount. */
-.room-window.clay-owned-by-flight :is(canvas,img){visibility:hidden!important}
+/* The moving painting owns the entire source mount, including its backing and cast shadow. Preserve geometry, never paint a stationary rectangle. */
+.room-mount.clay-owned-by-flight{visibility:hidden!important;box-shadow:none!important;transition:none!important}
+.room-mount.clay-owned-by-flight :is(.room-window,canvas,img){visibility:hidden!important;background-color:transparent!important}
 </style><style>#house-notes .note-envelope-mark{
  display:block; margin:0 auto 21px; width:92px; aspect-ratio:1.57; position:relative;
  background:linear-gradient(141deg,#e1cdb4,#bca58d); border:1px solid #a99480; border-radius:4px;
@@ -1555,6 +1556,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
   return {from,to,start,end};
  };
  const styles=(el,o)=>Object.assign(el.style,o);
+ const ownSource=(s,owned)=>s.win.closest('.room-mount').classList.toggle('clay-owned-by-flight',owned);
  async function transit(s,opening){
   const frame=frames(s);
   const useFlight=!reduced()&&visible(frame.from)&&visible(frame.to)&&s.img.complete&&s.img.naturalWidth>0;
@@ -1563,16 +1565,14 @@ for(const room of document.querySelectorAll('.gallery-room')){
   const duration=useFlight?(opening?1140:850):240;
   const direction=opening?[0,1]:[1,0];
   const opts={duration,easing:'cubic-bezier(.32,.08,.18,1)',fill:'both'};
-  const effects=[wall.animate(direction.map(opacity=>({opacity})),opts),scroll.animate(direction.map(opacity=>({opacity})),{...opts,duration:useFlight?duration*.78:duration})];
+  // One wall fades first; only after it is opaque does the destination UI appear.
+  // Reverse that sequence on return so no two titles or headers overlap.
+  const wallTime=duration*.64,uiTime=duration-wallTime;
+  const effects=[wall.animate(direction.map(opacity=>({opacity})),{...opts,duration:wallTime,delay:opening?0:uiTime}),scroll.animate(direction.map(opacity=>({opacity})),{...opts,duration:uiTime,delay:opening?wallTime:0})];
   if(useFlight){
-   if(opening){
-    for(const el of view.querySelectorAll('.clay-top,.clay-title,.clay-stage figcaption,.clay-down')){
-     effects.push(el.animate([{opacity:0},{opacity:0,offset:.57},{opacity:1}],{duration,easing:'ease-out',fill:'both'}));
-    }
-   }
    view.classList.add('is-traveling');
    flight.hidden=false;
-   s.win.classList.add('clay-owned-by-flight');
+   ownSource(s,true);
    const a=pos(frame.from),b=pos(frame.to);
    styles(flight,opening?a:b);styles(flightImage,opening?frame.start:frame.end);
    effects.push(flight.animate(opening?[a,b]:[b,a],opts));
@@ -1590,7 +1590,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
    effects.forEach(a=>a.cancel());
    if(opening){
     view.classList.remove('is-traveling');flight.hidden=true;
-    s.win.classList.remove('clay-owned-by-flight');
+    ownSource(s,false);
    }
   }
  }
@@ -1623,7 +1623,7 @@ for(const room of document.querySelectorAll('.gallery-room')){
    view.close();root.classList.remove('clay-view-active');
    s.slot.replaceWith(s.story);
    view.classList.remove('is-traveling');flight.hidden=true;
-   s.win.classList.remove('clay-owned-by-flight');
+   ownSource(s,false);
    phase='closed';active=null;
    if(next){
     const target=document.getElementById(next);
