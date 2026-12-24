@@ -347,7 +347,13 @@ html{overflow-anchor:none}
 .ende-enter span{font-size:1.7em;font-weight:400;letter-spacing:0}
 .ende-enter:focus-visible{outline:2px solid #f2ece0;outline-offset:4px}
 /* One continuous canvas: sampled sky below one black veil. */
-.ende-sunrise-scene{position:relative;isolation:isolate;background:#B7B6BB;--black-veil:1;--intro-ink:1}
+/* Riverlight: sample the actual sky edge from the delivered WebP.
+   A cross-width gradient, rather than one gray, matches both sides at the join. */
+.ende-sunrise-scene{
+ --riverlight-sky:linear-gradient(90deg,#DCD1DB 0%,#DDD3DD 4.17%,#D9D3DF 12.5%,#D3D0DF 20.83%,#CECCDE 29.17%,#CACADD 37.5%,#C5C7DE 45.83%,#C2C6DE 54.17%,#BDC4DC 62.5%,#B8C0DB 70.83%,#B5BED9 79.17%,#AFB9D5 87.5%,#A9B4D1 95.83%,#A7B2D1 100%);
+ --sky-feather:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.88) 20%,rgba(0,0,0,.48) 54%,rgba(0,0,0,.10) 82%,transparent 100%);
+ position:relative;isolation:isolate;background:var(--riverlight-sky);--black-veil:1;--intro-ink:1
+}
 .ende-splash{isolation:auto;background:#10100f}
 html.ende-dawn .ende-splash{background:transparent}
 html.ende-dawn .ende-splash h1,html.ende-dawn .ende-enter{position:relative;z-index:3;opacity:var(--intro-ink)}
@@ -368,11 +374,12 @@ html.ende-dawn .ende-sunrise-veil{display:block;opacity:var(--black-veil)}
   @keyframes ende-daybreak{from{opacity:1}to{opacity:0}}
  }
 }
-#square-tree{position:relative;isolation:isolate;scroll-margin-top:0;background:#B7B6BB}
-#square-tree .still-frame{background:#B7B6BB}
+#square-tree{position:relative;isolation:isolate;scroll-margin-top:0;background:var(--riverlight-sky)}
+#square-tree .still-frame{background:var(--riverlight-sky)}
 #square-tree::before{
  content:"";position:absolute;inset:0 0 auto;z-index:1;pointer-events:none;
- height:clamp(38px,7vw,96px);background:linear-gradient(to bottom,#B7B6BB 0%,rgb(183 182 187 / .88) 20%,rgb(183 182 187 / .48) 54%,rgb(183 182 187 / .10) 82%,transparent 100%)
+ height:clamp(38px,7vw,96px);background:var(--riverlight-sky);
+ -webkit-mask-image:var(--sky-feather);mask-image:var(--sky-feather)
 }
 html.ende-dawn .mast{margin-block-end:-48px}
 html.ende-dawn main{padding-top:0}
