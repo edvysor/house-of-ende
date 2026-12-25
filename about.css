@@ -1,0 +1,38 @@
+@font-face{font-family:HouseSans;src:url(jost.woff) format('woff');font-display:swap}
+html.about-visible{overflow:hidden;overscroll-behavior:none}
+button[data-about]{border:0;border-radius:0;cursor:pointer;background:transparent;color:inherit;padding:0;min-height:44px;min-width:44px;touch-action:manipulation}
+.mast button.mark{font-family:Arial,Helvetica,sans-serif;font-weight:600}
+.cb-mast button.cb-house-mark{font-family:Arial,Helvetica,sans-serif;font-weight:700}
+.note-mast button.wordmark{font-family:Arial,Helvetica,sans-serif;font-weight:600}
+#about-house{
+ --ivory:#f4f1e9;--carbon:#241e19;--bronze:#786146;
+ position:fixed;inset:0;border:0;padding:0;margin:0;width:100%;max-width:none;
+ height:100%;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;
+ color:var(--carbon);background:var(--ivory);color-scheme:light;text-align:left;
+ font:400 1rem/1.55 HouseSans,Arial,sans-serif;box-sizing:border-box;
+}
+#about-house::backdrop{background:var(--ivory)}
+#about-house .house-bar{
+ display:flex;align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:1;min-height:clamp(54px,7svh,76px);padding:env(safe-area-inset-top) 5vw 0;
+ background:var(--ivory);border-bottom:1px solid #39281924;
+ font:600 clamp(.64rem,1.05vw,.79rem)/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em
+}
+#about-house .house-bar button{border:0;background:transparent;padding:0;width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;cursor:pointer;color:inherit}
+#about-house .house-bar button:focus-visible,button[data-about]:focus-visible{outline:2px solid #a67843;outline-offset:-2px}
+#about-house .house-essay{width:min(86%,960px);margin:0 auto;padding:clamp(36px,7svh,94px) 0 max(44px,env(safe-area-inset-bottom))}
+#about-house h2,#about-house p{margin:0;padding:0;color:inherit;max-width:none}
+#about-house h2{display:flex;align-items:center;gap:14px;font:400 clamp(.7rem,1vw,.8rem)/1.3 HouseSans,Arial,sans-serif;text-transform:uppercase;letter-spacing:.21em;color:var(--bronze)}
+#about-house h2::before{content:"";width:2.4em;height:1px;background:currentColor}
+#about-house .house-lead{font:400 clamp(2rem,8.7vw,4.7rem)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.047em;margin:clamp(18px,3svh,30px) 0 clamp(26px,4svh,48px);text-wrap:balance}
+#about-house .house-lead i{font-weight:400}
+#about-house img{display:block;width:100%;height:auto;border:0;margin:0;background:#dbd2c3;aspect-ratio:1536/504}
+#about-house .house-body{display:grid;gap:1em;margin:clamp(24px,4svh,42px) 0;color:#39322c;font:400 clamp(1rem,1.45vw,1.23rem)/1.54 HouseSans,Arial,sans-serif}
+#about-house .house-body p{font:inherit;letter-spacing:.003em;text-wrap:pretty}
+#about-house .house-colophon{border-top:1px solid #39281938;padding-top:1.25em;font:italic 400 clamp(1rem,1.6vw,1.375rem)/1.45 Georgia,serif;letter-spacing:-.012em}
+@media(min-width:720px){
+ #about-house .house-body{grid-template-columns:1fr 1fr;gap:7%}
+ #about-house .house-lead{font-size:clamp(3rem,5.65vw,4.5rem)}
+ #about-house .house-essay{padding-top:clamp(42px,6svh,92px)}
+}
+@media(hover:hover){.mast button.mark:hover,#about-house .house-bar button:hover{color:#805a2a}}
