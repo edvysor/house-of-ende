@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+ <defs>
+  <linearGradient id="v" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+   <stop offset="0" stop-color="#211813"/><stop offset=".16" stop-color="#76533c"/><stop offset=".31" stop-color="#c5a273"/><stop offset=".44" stop-color="#9f825f"/><stop offset=".64" stop-color="#4f3528"/><stop offset="1" stop-color="#1d1714"/>
+  </linearGradient>
+  <linearGradient id="h" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+   <stop offset="0" stop-color="#251c17"/><stop offset=".16" stop-color="#78543b"/><stop offset=".33" stop-color="#ceb487"/><stop offset=".5" stop-color="#ab865c"/><stop offset=".7" stop-color="#50382b"/><stop offset="1" stop-color="#1d1814"/>
+  </linearGradient>
+  <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#e5be80" stop-opacity=".14"/><stop offset=".2" stop-color="#e5be80" stop-opacity=".45"/><stop offset=".46" stop-color="#e5be80" stop-opacity=".03"/><stop offset=".77" stop-color="#e5be80" stop-opacity=".20"/><stop offset="1" stop-color="#e5be80" stop-opacity=".04"/>
+  </linearGradient>
+  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+   <stop stop-color="#fff0bf" stop-opacity="0"/><stop offset=".3" stop-color="#fff0bf" stop-opacity=".40"/><stop offset=".64" stop-color="#fff0bf" stop-opacity=".08"/><stop offset="1" stop-color="#fff0bf" stop-opacity="0"/>
+  </linearGradient>
+  <!-- Six-sided machined joinery: warm top bevel, darker lower edge, recessed center. -->
+  <linearGradient id="hexBevel" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#dfc291"/><stop offset=".36" stop-color="#a58157"/>
+   <stop offset=".68" stop-color="#59402d"/><stop offset="1" stop-color="#241b16"/>
+  </linearGradient>
+  <linearGradient id="hexFace" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#ab895f"/><stop offset=".48" stop-color="#8c6b49"/>
+   <stop offset="1" stop-color="#62472f"/>
+  </linearGradient>
+  <radialGradient id="hexWell">
+   <stop stop-color="#201a15"/><stop offset=".72" stop-color="#312117"/>
+   <stop offset=".87" stop-color="#553923"/><stop offset="1" stop-color="#b19367"/>
+  </radialGradient>
+  <g id="hexNut">
+   <path d="M0-14 12.12-7 12.12 7 0 14-12.12 7-12.12-7Z" transform="translate(1.5 2.1)" fill="#100d0b" opacity=".65"/>
+   <path d="M0-14 12.12-7 12.12 7 0 14-12.12 7-12.12-7Z" fill="url(#hexBevel)" stroke="#36281d" stroke-width=".85" stroke-linejoin="round"/>
+   <path d="M0-10.2 8.84-5.1 8.84 5.1 0 10.2-8.84 5.1-8.84-5.1Z" fill="url(#hexFace)"/>
+   <path d="M-11.5-6.7 0-13.3 11.5-6.7" fill="none" stroke="#e3ba80" stroke-width=".9" opacity=".75"/>
+   <circle r="4.6" fill="url(#hexWell)" stroke="#735337" stroke-width=".7"/>
+   <path d="M-3.5 2.6Q0 5 3.5 2.6" stroke="#c8a875" stroke-width=".65" fill="none" opacity=".65"/>
+  </g>
+ </defs>
+ <!-- Hand-finished bronze mullions occupy only the original framing strips. -->
+ <g fill="url(#h)">
+  <rect x="0" y="0" width="2048" height="14"/><rect x="0" y="2034" width="2048" height="14"/>
+  <rect x="12" y="670" width="666" height="16"/><rect x="1349" y="670" width="687" height="16"/>
+  <rect x="678" y="1341" width="671" height="17"/>
+ </g>
+ <g fill="url(#v)">
+  <rect x="0" y="0" width="14" height="2048"/><rect x="2034" y="0" width="14" height="2048"/>
+  <rect x="670" y="0" width="16" height="2048"/><rect x="1341" y="0" width="17" height="2048"/>
+ </g>
+ <g fill="url(#warm)">
+  <rect x="674" y="14" width="3" height="2020"/><rect x="1345" y="14" width="3" height="2020"/>
+ </g>
+ <g fill="url(#glint)">
+  <rect x="14" y="674" width="656" height="3"/><rect x="1358" y="674" width="676" height="3"/><rect x="686" y="1346" width="655" height="3"/>
+ </g>
+ <!-- Every corner and T-junction is fastened; the source artwork is untouched. -->
+ <g id="hexJoinery">
+  <use href="#hexNut" transform="translate(13.5 13.5) rotate(15)"/>
+  <use href="#hexNut" transform="translate(678 12.5) rotate(30)"/>
+  <use href="#hexNut" transform="translate(1349 12.5) rotate(30)"/>
+  <use href="#hexNut" transform="translate(2034.5 13.5) rotate(-15)"/>
+  <use href="#hexNut" transform="translate(12.5 678) rotate(0)"/>
+  <use href="#hexNut" transform="translate(678 678) rotate(0)"/>
+  <use href="#hexNut" transform="translate(1349 678) rotate(0)"/>
+  <use href="#hexNut" transform="translate(2035.5 678) rotate(0)"/>
+  <use href="#hexNut" transform="translate(678 1349) rotate(0)"/>
+  <use href="#hexNut" transform="translate(1349 1349) rotate(0)"/>
+  <use href="#hexNut" transform="translate(13.5 2034.5) rotate(-15)"/>
+  <use href="#hexNut" transform="translate(678 2035.5) rotate(30)"/>
+  <use href="#hexNut" transform="translate(1349 2035.5) rotate(30)"/>
+  <use href="#hexNut" transform="translate(2034.5 2034.5) rotate(15)"/>
+ </g>
+</svg>
