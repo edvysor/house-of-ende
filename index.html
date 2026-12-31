@@ -1201,7 +1201,35 @@ html.clay-open,html.clay-open body{overflow:hidden!important}
 .cb-mast :is(.cb-exit,#back){flex-direction:column;gap:2px;touch-action:manipulation}
 .cb-mast .gallery-label{font:600 10px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:inherit}
 .cb-end a.room-return,.reading button.room-return{display:flex;align-items:center;justify-content:center;min-height:48px;margin:18px auto 0;padding:0 8px;background:none;border:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;font:600 14px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.025em;text-transform:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
-</style><link rel="apple-touch-icon" sizes="180x180" href="./icons/house-e-v4-apple-touch.png"><link rel="manifest" href="./manifest.webmanifest"></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><button type="button" class="mark" data-about aria-label="House of ENDE — About the House">HOUSE OF ENDE</button><nav class="ende-nav-actions" aria-label="Gallery navigation"><a class="ende-home" href="#home" data-ende-home aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 10.8 12 2.6l10 8.2M4.2 9.1v11.7h5.4v-7h4.8v7h5.4V9.1"/></svg></a><button class="menu" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="nav-lines" d="M2 5.2h20M2 12h20M2 18.8h20"/><path class="nav-cross" d="m4.5 4.5 15 15m0-15-15 15"/></svg></button></nav></header><div class="overlay" id="menu-panel" hidden>
+</style><style id="desktop-artist-rooms">
+@media (min-width:900px){
+ #ende-room-rail.ende-room-rail-many{
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;
+  gap:clamp(18px,2vw,28px);overflow:visible;scroll-snap-type:none
+ }
+ #artist-rooms .ende-room-nav{display:none}
+ :is(#artist-rooms,.portal-artist-rooms) .cb-door-link{
+  container-type:inline-size; min-width:0
+ }
+ :is(#artist-rooms,.portal-artist-rooms) .cb-door-copy,
+ #artist-rooms #clay-door .cb-door-copy{
+  grid-template-columns:minmax(0,1fr);gap:9px;gap:3cqw;padding:0 7% 7%
+ }
+ :is(#artist-rooms,.portal-artist-rooms) .cb-door-name{
+  grid-template-rows:auto 48px;grid-template-rows:auto 16cqw;gap:5px;gap:2cqw;align-items:center
+ }
+ :is(#artist-rooms,.portal-artist-rooms) .cb-door-name strong{font-size:42px;font-size:17cqw}
+ :is(#artist-rooms,.portal-artist-rooms) .tribe-door .cb-door-name strong{font-size:34px!important;font-size:13.8cqw!important}
+ #artist-rooms #clay-door strong{font-size:26px!important;font-size:12cqw!important}
+ :is(#artist-rooms,.portal-artist-rooms) .cb-door-artist{
+  font-size:10px;font-size:clamp(10px,3.65cqw,13px);letter-spacing:.12em;line-height:1.25
+ }
+ :is(#artist-rooms,.portal-artist-rooms) .cb-door-cta{
+  justify-self:end;font-size:10px;font-size:clamp(10px,3.4cqw,12px);margin:0;padding-bottom:5px
+ }
+}
+</style>
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/house-e-v4-apple-touch.png"><link rel="manifest" href="./manifest.webmanifest"></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><span class="mast-spacer" aria-hidden="true"></span><button type="button" class="mark" data-about aria-label="House of ENDE — About the House">HOUSE OF ENDE</button><nav class="ende-nav-actions" aria-label="Gallery navigation"><a class="ende-home" href="#home" data-ende-home aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 10.8 12 2.6l10 8.2M4.2 9.1v11.7h5.4v-7h4.8v7h5.4V9.1"/></svg></a><button class="menu" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="nav-lines" d="M2 5.2h20M2 12h20M2 18.8h20"/><path class="nav-cross" d="m4.5 4.5 15 15m0-15-15 15"/></svg></button></nav></header><div class="overlay" id="menu-panel" hidden>
  <div class="house-panel">
   <nav aria-label="Main navigation">
    <div class="house-group" role="group" aria-labelledby="nav-house">
