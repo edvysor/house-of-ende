@@ -1202,6 +1202,17 @@ html.clay-open,html.clay-open body{overflow:hidden!important}
 .cb-mast .gallery-label{font:600 10px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:inherit}
 .cb-end a.room-return,.reading button.room-return{display:flex;align-items:center;justify-content:center;min-height:48px;margin:18px auto 0;padding:0 8px;background:none;border:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;font:600 14px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.025em;text-transform:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 </style><style id="desktop-artist-rooms">
+@media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:not(.cb-less) #ende-room-rail .ende-room-tile > .cb-door-link{
+  transition:translate .42s cubic-bezier(.22,1,.36,1),filter .42s ease;
+ }
+ html:not(.cb-less) #ende-room-rail .ende-room-tile:hover > .cb-door-link,
+ html:not(.cb-less) #ende-room-rail .ende-room-tile > .cb-door-link:focus-visible{
+  translate:0 -6px;
+  filter:drop-shadow(0 9px 10px rgba(48,30,39,.14));
+ }
+}
+
 @media (min-width:900px){
  #ende-room-rail.ende-room-rail-many{
   grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;
